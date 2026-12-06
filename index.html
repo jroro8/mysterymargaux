@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>St. Augustine Mysteries</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600;1,700&family=Lora:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a cozy small-town mystery, Murder, She Wrote on a Sunday night; a gift for a 15-year-old detective and her dog
+IDEA: an old-fashioned mystery paperback set in St. Augustine: episode title cards, typewritten clue cards, a detective's notebook
+PICTURE: each place is a warm illustrated vignette of the old city (coquina walls, Spanish moss, Matanzas Bay at dusk) with Margaux, Luke and the townsfolk
+COLOUR and TYPE: warm sand and lamplight, bougainvillea rose, moss green, bay teal; Playfair Display, Lora, Special Elite for clues
+LAYOUT: cover with five episodes, then the case: vignette, typed narration, actions; overlays to talk, take notes, accuse */
+:root{color-scheme:light dark;--bg:light-dark(#f3e4d4,#1b2321);--ink:light-dark(#3a2b26,#f3e9dc);--panel:light-dark(#fffaf3,#253130);--line:light-dark(#3a2b26,#0d1211);--soft:light-dark(#f8ecdf,#2d3a38);--mut:light-dark(#7a6258,#b9c4b9);--rose:#b8456b;--moss:#5e7a55;--sea:#2f6f7a;--gold:#e9b949}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(ellipse at 50% -10%,light-dark(rgba(233,185,73,.28),rgba(233,185,73,.07)),transparent 62%) no-repeat;color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.bang{font-family:"Playfair Display",Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 14px;box-shadow:0 3px 0 var(--line);text-align:left;transition:transform .12s,box-shadow .12s}
+button:hover{transform:translateY(-1px);box-shadow:0 4px 0 var(--line)}button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+:focus-visible{outline:3px solid var(--sea);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(3vw,12px)}
+.typed{font-family:"Special Elite","Courier New",monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.cover{padding:clamp(16px,3vw,32px) 0 8px}
+.coverbox{position:relative;border:2px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 14px 34px rgba(58,43,38,.28);background:#e7a07a}
+.coverbox svg{display:block;width:100%;height:auto}
+.covertitle{position:absolute;left:clamp(16px,3.4vw,40px);top:clamp(14px,3vw,34px);max-width:52%}
+.covertitle h1{font-size:clamp(36px,6.6vw,72px);color:#fffaf0;font-style:italic;text-shadow:0 2px 0 rgba(58,43,38,.55),0 6px 22px rgba(58,43,38,.35)}
+.covertitle p{margin:.5em 0 0;display:inline-block;background:#fffaf3;color:#3a2b26;border:1px solid #3a2b26;padding:5px 12px;border-radius:3px;font-family:"Special Elite",monospace;font-size:clamp(14px,1.7vw,17px);transform:rotate(-1.5deg);box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.namerow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 6px}
+.namerow label{font-family:"Playfair Display",serif;font-style:italic;font-size:22px}
+.namerow input{font-size:17px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--panel);min-height:44px;width:min(260px,100%)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;padding:14px 0 40px}
+.card{display:flex;flex-direction:column;gap:6px;padding:0;overflow:hidden;border-radius:16px;box-shadow:0 4px 0 var(--line)}
+.card .strip{height:86px;border-bottom:2px solid var(--line);position:relative;overflow:hidden}
+.card .strip span{position:absolute;left:14px;bottom:8px;font-family:"Playfair Display",serif;font-style:italic;font-size:30px;color:#fffaf0;text-shadow:0 2px 6px rgba(0,0,0,.3)}
+.card h2{font-size:24px;padding:4px 14px 0}
+.card p{margin:0;padding:0 14px;color:var(--mut);font-size:16px}
+.card .st{padding:6px 14px 14px;display:flex;justify-content:space-between;gap:8px;font-size:15px;font-family:"Special Elite",monospace}
+.stars{color:#d99a1e;letter-spacing:2px;font-size:20px}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-bottom:40px;color:var(--mut);font-size:14px}
+.foot button{font-size:14px;min-height:40px}
+</style>
+<div id="app"></div>
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0 10px}
+.bar h2{font-size:clamp(24px,3.6vw,34px);flex:1 1 220px;font-style:italic}
+.bar button{font-size:15px;padding:6px 12px}
+.bar .acc{background:var(--rose);color:#fff}
+.badge{display:inline-block;min-width:24px;text-align:center;background:var(--sea);color:#fff;border-radius:99px;padding:0 7px;margin-left:4px;font-size:14px}
+.panelbox{position:relative;border:2px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 28px rgba(58,43,38,.25);background:#222}
+.panelbox svg{display:block;width:100%;height:auto}
+.cap{position:absolute;left:12px;top:12px;background:#fffaf3;color:#3a2b26;border:1px solid #3a2b26;padding:3px 12px;font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:clamp(17px,2.4vw,24px);border-radius:4px;max-width:70%;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.npc{cursor:pointer}.npc:hover .tag rect,.npc:focus .tag rect{fill:#f6d77e}
+.narr{margin:18px 0;background:var(--panel);border:2px solid var(--line);border-radius:6px;padding:14px 18px 14px 30px;box-shadow:0 3px 0 var(--line);font-size:17px;background-image:linear-gradient(90deg,transparent 18px,rgba(184,69,107,.55) 18px,rgba(184,69,107,.55) 20px,transparent 20px)}
+.narr .lk{display:block;margin-top:8px;color:var(--mut);font-style:italic}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;padding-bottom:44px}
+.acts section{background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.acts h3{font-size:21px;font-style:italic}
+.acts button{font-size:16px;width:100%}
+.acts .done{opacity:.62}
+.acts .lock{opacity:.55;border-style:dashed}
+.acts .luke{background:#f2c08e;color:#3a2b26}
+.wag{animation:wag .45s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:100% 100%}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+</style>
+<style>
+#ov{position:fixed;inset:0;background:rgba(27,20,18,.6);display:none;align-items:flex-end;justify-content:center;z-index:20;padding:12px}
+#ov.show{display:flex}
+.sheet{background:var(--panel);border:2px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);width:min(760px,100%);max-height:min(88vh,860px);overflow:auto;padding:18px 20px 22px;margin:auto}
+.sheet h2{font-size:clamp(26px,4vw,38px);font-style:italic}
+.who{display:flex;gap:14px;align-items:center}
+.who svg{width:96px;height:96px;flex:none;border:2px solid var(--line);border-radius:50%;background:#f6e3cf}
+.who b{display:block;font-family:"Playfair Display",serif;font-size:26px;line-height:1.1}.who span{color:var(--mut);font-size:15px;font-style:italic}
+.bubble{position:relative;margin:16px 0 10px;background:#fffdf8;color:#3a2b26;border:2px solid #3a2b26;border-radius:16px;padding:12px 16px;font-size:18px}
+.bubble::before{content:"";position:absolute;left:34px;top:-13px;border:11px solid transparent;border-bottom-color:#3a2b26;border-top:0}
+.say{background:#dcefe9;border-color:#2f6f7a;color:#1f3d40;font-style:italic}.say::before{border-bottom-color:#2f6f7a}
+.lukeline{display:flex;gap:10px;align-items:center;background:#f2c08e;color:#3a2b26;border:2px solid #3a2b26;border-radius:12px;padding:6px 12px;margin-bottom:10px;font-size:16px;font-style:italic}
+.lukeline svg{width:56px;height:52px;flex:none}
+.topics{display:flex;flex-direction:column;gap:8px}
+.topics .new{border-color:var(--sea);box-shadow:0 3px 0 var(--sea)}
+.topics .bye{background:var(--soft)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.tabs button{font-size:15px;padding:4px 12px}.tabs .on{background:var(--gold);color:#3a2b26}
+.clue{border:1px solid #c9b8a6;border-radius:3px;padding:10px 14px;margin:10px 0;background:#fffdf7;color:#3a2b26;font-family:"Special Elite","Courier New",monospace;box-shadow:0 2px 6px rgba(0,0,0,.12);background-image:linear-gradient(transparent 30px,rgba(184,69,107,.45) 30px,rgba(184,69,107,.45) 31px,transparent 31px)}
+.clue:nth-child(odd){transform:rotate(-.4deg)}.clue:nth-child(even){transform:rotate(.4deg)}
+.clue b{display:block;font-weight:400;font-size:17px;margin-bottom:6px}.clue span{color:#5b4a42;font-size:15px}
+.mono{font-family:"Special Elite",ui-monospace,monospace;letter-spacing:.12em;word-break:break-word}
+textarea{width:100%;min-height:220px;border:2px solid var(--line);border-radius:6px;padding:10px;font-size:16px;background:#fffdf6;color:#3a2b26;font-family:"Special Elite","Courier New",monospace;background-image:linear-gradient(transparent 27px,#d8e6ea 28px);background-size:100% 28px;line-height:28px}
+.ppl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:10px}
+.ppl div{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px;background:var(--soft)}
+.ppl svg{width:56px;height:56px;flex:none}
+.empty{color:var(--mut);font-style:italic}
+fieldset{border:2px solid var(--line);border-radius:14px;margin:12px 0;padding:10px 12px}
+legend{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:22px;padding:0 6px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+.opt{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:6px 10px;background:var(--soft);cursor:pointer;min-height:44px}
+.opt:has(input:checked){background:#f6d77e;color:#3a2b26}
+.opt svg{width:46px;height:46px;flex:none}
+.opt input{width:20px;height:20px;flex:none;accent-color:var(--rose)}
+.go{background:var(--rose);color:#fff;font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:24px;width:100%;text-align:center}
+.fb{margin-top:12px;padding:10px 14px;border:2px solid var(--line);border-radius:10px;background:#f9dfe5;color:#3a2b26}
+.morse{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:4px;font-size:15px;margin:10px 0}
+.morse span{border:1px solid var(--line);border-radius:4px;padding:2px 6px;background:var(--soft)}
+.blinks{font-size:clamp(22px,4vw,30px);background:#132338;color:#ffe08a;border:2px solid var(--line);border-radius:10px;padding:10px 14px;text-align:center}
+.pz{display:flex;gap:8px;flex-wrap:wrap}.pz input{flex:1 1 200px;font-size:18px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;min-height:44px;background:var(--panel);text-transform:uppercase}
+.big{font-size:clamp(44px,8vw,76px)!important;color:var(--rose)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+#toast{visibility:hidden;position:fixed;left:50%;top:18px;transform:translate(-50%,-170%) rotate(-1deg);background:#fffdf7;color:#3a2b26;border:1px solid #3a2b26;border-radius:3px;padding:10px 20px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:40;transition:transform .4s cubic-bezier(.2,1.4,.5,1);max-width:92vw;text-align:center;font-family:"Special Elite",monospace}
+#toast.show{visibility:visible;transform:translate(-50%,0) rotate(-1deg)}
+#toast b{font-family:"Playfair Display",serif;font-style:italic;font-weight:700;font-size:22px;display:block;color:var(--rose)}
+@media(max-width:600px){.who svg{width:72px;height:72px}.covertitle{max-width:72%}.cap{font-size:16px}}
+</style>
+<div id="ov" role="dialog" aria-modal="true"></div><div id="toast" aria-live="polite"></div>
+<script>
+{
+const KEY='cove-mysteries-v1';
+const INK='#3a2b26';
+const MG={skin:'#f3d2b5',hair:'#b98a4e',hs:'long',shirt:'#ffffff',pants:'#3f6fb8',over:true};
+const MORSE={A:'.-',B:'-...',C:'-.-.',D:'-..',E:'.',F:'..-.',G:'--.',H:'....',I:'..',J:'.---',K:'-.-',L:'.-..',M:'--',N:'-.',O:'---',P:'.--.',Q:'--.-',R:'.-.',S:'...',T:'-',U:'..-',V:'...-',W:'.--',X:'-..-',Y:'-.--',Z:'--..'};
+
+const CASES=[
+{id:'cape',title:'The Vanishing Cape',tag:'Opening night is tomorrow. The star’s magic cape is gone.',color:'#6b4f8f',art:'stage',start:'stage',
+intro:'The Lantern Playhouse — a tiny jewel-box theatre tucked on Aviles Street, the oldest street in America’s oldest city — opens “Comet Over Marigold Street” tomorrow night. The big moment: the hero, played by Rex Castillo, FLIES over the audience in a cape with four hundred hand-sewn stars. Tonight, between 6:30 and 7:00, the cape vanished from the costume rack. The director has called in the only detective in St. Augustine with a dog: {n}. And Luke Skywalker, who is already sniffing the velvet curtains.',
+places:[
+{id:'stage',name:'Main Stage',kind:'stage',desc:'Spotlights, sawdust and a cable dangling over the stage. The director paces. The understudy sits on the edge of the stage, arms crossed.',people:['mona','ivy'],
+ search:[{label:'The flying harness',text:'A harness hangs from a cable above the stage. A tag reads: “Clips into CAPE ONLY. Do not fly without cape.”',clue:'clips'}],
+ sniff:{text:'Luke sniffs the stage, sneezes on a pile of sawdust, and looks extremely proud of himself. Nothing here.'}},
+{id:'back',name:'Backstage',kind:'backstage',desc:'Racks of costumes, a buzzing light, and one very stressed stage manager with a clipboard.',people:['theo','delphine'],
+ search:[{label:'The costume rack',text:'An empty hanger labeled “REX — CAPE.” Flecks of silver glitter cling to it.',clue:'hanger'}],
+ sniff:{text:'Luke’s nose hits the floor. He follows a faint trail of silver glitter down the hallway... toward the dressing rooms. Then he looks back at you, like: well? Come ON.',clue:'glitter'}},
+{id:'dress',name:'Dressing Rooms',kind:'room',desc:'Mirrors with light bulbs, makeup everywhere. Dressing Room A is Ivy’s. Dressing Room B is Rex’s. Rex is here, sipping water a little too fast.',people:['rex'],
+ search:[{label:'Rex’s script on the counter',text:'Rex’s script is open to page 47: THE FLIGHT. The page is covered in doodles of a little stick figure falling. In the margin, in shaky pen: “please cut this scene please cut this scene.”',clue:'script'},
+  {label:'Ivy’s dressing table',text:'Neat as a pin. A lucky rubber duck, a hairbrush, and a receipt from the Sea Biscuit Diner.',clue:'receipt'}],
+ sniff:{text:'Luke plants himself under the air vent in Dressing Room B and gives one very serious WOOF. Behind the grate: something silver and sparkly, stuffed in tight. THE CAPE!',clue:'vent'}},
+{id:'lobby',name:'Lobby',kind:'lobby',desc:'Velvet ropes, gas-lamp sconces, and Pearl the usher, who has worked here for forty-one years and knows everything.',people:['pearl'],
+ search:[{label:'The show poster',text:'“COMET OVER MARIGOLD STREET — starring REX CASTILLO.” Someone drew a tiny mustache on Rex. Classic theatre kids.'}],
+ sniff:{text:'Luke finds half a popcorn kernel. As far as he’s concerned, case closed.'}}],
+people:{
+ mona:{name:'Mona Field',short:'Mona',role:'Director',look:{skin:'#8d5a3b',hair:'#1b1210',hs:'bun',shirt:'#e0457b',pants:'#2b2b3b',acc:['glasses']},greet:'Thank goodness you’re here. If that cape isn’t found, we can’t do the flying scene, and the flying scene is the whole SHOW.',
+  t:[{q:'When did the cape go missing?',a:'Theo says it was on the rack at 6:30 and gone by 7:00. Everyone was supposed to be in the green room for notes. Supposed to be.'},
+   {q:'Who would want to ruin the show?',a:'Ivy, maybe? She’s Rex’s understudy. If Rex can’t go on... well. I hate even thinking it.'},
+   {q:'Can’t Rex just fly without the cape?',a:'No! The harness clips INTO the cape. No cape, no flight. We’d have to cut the scene entirely.',clue:'clips'},
+   {req:'vent',q:'(Show her the cape from the vent)',a:'In the VENT? Who would— oh. Oh no. That’s Rex’s dressing room.'}]},
+ ivy:{name:'Ivy Park',short:'Ivy',role:'Understudy',look:{skin:'#f1c9a5',hair:'#2b1d16',hs:'pony',shirt:'#7a5cff',pants:'#22223a'},greet:'Let me guess. You think I did it. Everyone does.',
+  t:[{q:'Did you take the cape?',a:'No! I want the part, sure. But not like this. I’d want to EARN it.',luke:'Luke wags. He seems to believe her.'},
+   {q:'Where were you from 6:30 to 7:00?',a:'Getting a milkshake at the Sea Biscuit Diner. Left at 6:20, back at 7:15. My receipt’s on my dressing table if you don’t believe me.'},
+   {req:'receipt',q:'(Show her the diner receipt)',a:'See? 6:41 PM. One chocolate shake, extra whip. I’m a lot of things, but I’m not a cape thief.',clue:'alibi'},
+   {q:'What’s Rex like?',a:'Honestly? Super talented. But he’s been weird all week. He goes pale every time we rehearse the flight.'}]},
+ theo:{name:'Theo Barnes',short:'Theo',role:'Stage Manager',look:{skin:'#c68e64',hair:'#5a3a22',hs:'short',shirt:'#2f9e8f',pants:'#333',acc:['cap'],hat:'#3a2b26'},greet:'I have a clipboard, a headache, and a missing cape. What do you need?',
+  t:[{q:'Walk me through tonight.',a:'Cape on the rack at 6:30 — I checked it off myself. Notes in the green room at 6:45. Rex was late to notes, by the way. Showed up at 7:05, all sweaty.',clue:'timeline'},
+   {req:'timeline',q:'Where did Rex say he was?',a:'Said he was “in the lobby, warming up his voice.” Which is weird, because Pearl locks the lobby at 6:30 sharp.'},
+   {q:'Who has keys to the dressing rooms?',a:'Nobody locks them. Theatre people. We trust each other. ...Clearly a mistake.'}]},
+ delphine:{name:'Delphine Arbuckle',short:'Delphine',role:'Costume Designer',look:{skin:'#f4d6c3',hair:'#cfcfd6',hs:'curly',shirt:'#1d1d1d',pants:'#1d1d1d',acc:['beret']},greet:'That cape has four hundred hand-sewn stars. FOUR HUNDRED. Find it, darling.',
+  t:[{q:'What makes the cape special?',a:'Besides the stars? The harness clips are sewn into the lining. It’s not a cape. It’s an aircraft.',clue:'clips'},
+   {q:'Does it shed glitter?',a:'Like a golden retriever sheds fur. Wherever that cape went, it left a trail.'},
+   {q:'Would anyone want to hurt the show?',a:'Hurt it? No. But actors get scared, darling. I once had a Peter Pan hide in a laundry bin for an hour.'}]},
+ rex:{name:'Rex Castillo',short:'Rex',role:'Leading Actor',look:{skin:'#d9a27a',hair:'#1c1410',hs:'short',shirt:'#f2c230',pants:'#2a2a44'},greet:'Oh! Hi. Hey. Hello. Are you here about the... the thing? Terrible. Just terrible.',
+  t:[{q:'Where were you from 6:30 to 7:00?',a:'In the lobby! Warming up my voice. Mi-mi-mi. All alone. Very normal.',luke:'Luke tilts his head. That’s his “that doesn’t add up” face.'},
+   {id:'press',q:'Press him: “You’re lying, Rex.”',a:'“I— I don’t have to listen to this!” Rex grabs his water bottle and locks himself in the bathroom. You won’t get much more out of him for a while.',lock:['gentle']},
+   {id:'gentle',q:'Ask gently: “Are you nervous about tomorrow?”',a:'Rex lets out a long breath. “Can I tell you something? I’m terrified of heights. Like, can’t-stand-on-a-chair terrified. Everyone thinks I’m brave because I play a hero.”',lock:['press'],clue:'fear'},
+   {req:'vent',q:'(Show him the cape from the vent)',a:'Rex’s face goes red, then white. “I didn’t want to RUIN anything. I just thought... if there’s no cape, they’ll cut the scene, and nobody has to know I’m scared.”'}]},
+ pearl:{name:'Pearl Nguyen',short:'Pearl',role:'Usher',look:{skin:'#e8c39e',hair:'#e8e8ee',hs:'bun',shirt:'#9b1d2a',pants:'#1b1b1b',acc:['glasses']},greet:'Forty-one years I’ve ushered in this theatre, sweetheart. Ask away.',
+  t:[{q:'Was anyone in the lobby tonight?',a:'Not a soul. I lock it at 6:30 sharp, every night, and nobody comes in till I open at 7:30.',clue:'lobbylock'},
+   {q:'Noticed anything odd this week?',a:'Rex asked me yesterday if the flying scene could be “done with a ladder instead.” Funny boy.'}]}},
+clues:{clips:['The harness needs the cape','The flying harness clips into the cape. No cape = no flying scene.'],hanger:['Empty hanger','Rex’s cape hanger is empty and dusted with silver glitter.'],glitter:['Glitter trail','Luke followed a glitter trail from the rack toward the dressing rooms.'],timeline:['The timeline','Cape on the rack 6:30. Gone by 7:00. Rex showed up late to notes at 7:05, sweaty.'],lobbylock:['Lobby locked at 6:30','Pearl locks the lobby at 6:30. Nobody was in there — including Rex.'],script:['Rex’s script','Page 47, THE FLIGHT: covered in falling stick figures and “please cut this scene.”'],receipt:['Diner receipt','A Sea Biscuit Diner receipt on Ivy’s dressing table.'],alibi:['Ivy’s alibi','Ivy’s receipt is stamped 6:41 PM. She was at the diner when the cape vanished.'],vent:['The cape, in the vent!','The cape was stuffed behind the air vent in Dressing Room B — Rex’s room.'],fear:['Rex is scared of heights','Rex admitted he’s terrified of heights.']},
+sol:{who:'rex',m:['He wanted Ivy to get blamed','He’s afraid of the flying stunt and hoped they’d cut the scene','He wanted a fancier new cape','He sold it to a costume collector'],ans:1,ev:['vent','script','fear','lobbylock','glitter']},
+end:'Rex confesses — and Mona doesn’t fire him. She builds him a “baby steps” rehearsal plan instead: a step stool, then a ladder, then the harness, one foot at a time. Opening night, Rex flies... about three feet off the ground, grinning like a kid. The audience goes wild. Ivy gets a brand-new solo song in Act Two. Delphine counts her stars: all four hundred. And Luke receives a standing ovation for Best Supporting Nose.'},
+
+{id:'heron',title:'The Counterfeit Heron',tag:'The town’s most famous painting is a fake. The real one is missing.',color:'#2f6f7a',art:'gallery',start:'floor',
+intro:'Tomorrow the Driftwood Gallery, a little coquina-stone gallery on Aviles Street, auctions “Heron at Dawn” — the most famous painting of Matanzas Bay ever made, by the late St. Augustine artist Augustus Reed. The money goes to the Matanzas School of Art. But this morning, Augustus’s grandson Calvin took one look at it and shouted: “That’s NOT Grandpa’s painting!” Someone swapped it for a fake overnight. {n} has one day to find the real Heron.',
+places:[
+{id:'floor',name:'Gallery Floor',kind:'gallery',desc:'Whitewashed coquina walls, creaky heart-pine floors, and “Heron at Dawn” in a gold frame. It looks perfect. Too perfect?',people:['fenwick','calvin'],
+ search:[{label:'“Heron at Dawn” up close',text:'The heron looks perfect... but the paint in the bottom corner smudges under your fingertip. Still tacky. Real fifty-year-old oil paint does NOT do that.',clue:'tacky'}],
+ sniff:{text:'Luke sniffs the painting and sneezes twice. Fresh paint... and something flowery. Lavender?',clue:'lavender'}},
+{id:'studio',name:'Back Studio',kind:'studio',desc:'Easels, jars of brushes, and the gallery’s art intern, who looks like she’s been crying into her paint water.',people:['priya'],
+ search:[{label:'Priya’s easel',text:'A half-finished copy of “Heron at Dawn”... in WATERCOLOR. Soft and washy, nothing like an oil painting. A sticky note: “Practice! Not for sale! —P”',clue:'watercolor'}],
+ sniff:{text:'Luke finds a dropped granola bar and is suddenly very, very busy.'}},
+{id:'office',name:'Auction Office',kind:'office',desc:'A tidy office with a big desk. The auctioneer, Odette Vane, does not look happy to see a dog.',people:['odette'],
+ search:[{label:'The wastebasket',text:'Under some crumpled catalogs: a torn note. “Buyer confirmed. ORIGINAL Heron. Cash. Tuesday, the City Marina, 6 AM.” No name.',clue:'note'},
+  {label:'The desk drawer',text:'Pens, stamps, and a tube of LAVENDER hand cream. Half used.',clue:'cream'}],
+ sniff:{text:'Luke sniffs the rug, then growls at an umbrella stand. He’s decided the umbrella is a threat.'}},
+{id:'security',name:'Security Desk',kind:'lobby',desc:'A desk with a glowing screen and Hank, the guard, eating the world’s biggest sandwich.',people:['hank'],
+ search:[{label:'The keycard log',text:'Last night: 9:02 PM — FENWICK (out). 11:52 PM — VANE (in). 12:31 AM — VANE (out). Nobody else.',clue:'keylog'}],
+ sniff:{text:'Luke sniffs Hank’s lunch. Hank sighs and gives him a corner of turkey. Luke considers this the best clue yet.'}}],
+people:{
+ fenwick:{name:'Ambrose Fenwick',short:'Mr. Fenwick',role:'Gallery Owner',look:{skin:'#f0d0b8',hair:'#9a9aa6',hs:'bald',shirt:'#2a3d66',pants:'#2a2a2a',acc:['glasses']},greet:'Disaster. Utter disaster. The auction is TOMORROW.',
+  t:[{q:'Who could get in last night?',a:'Only me, Odette — our auctioneer — and Hank at security. I locked up at nine and went home to my cats. Four cats. Don’t ask.'},
+   {q:'Why does a fake matter so much?',a:'If we sell a fake and someone finds out, my gallery is finished. Forty years, gone.'},
+   {q:'Could Priya have done it?',a:'Priya? She copies masterpieces to practice. I suppose... no. No, she’s a good kid. Isn’t she?'}]},
+ calvin:{name:'Calvin Reed',short:'Calvin',role:'Artist’s Grandson',look:{skin:'#6b4226',hair:'#111',hs:'short',shirt:'#4f9d69',pants:'#3a3a3a'},greet:'I grew up watching Grandpa paint that heron. I’d know it anywhere.',
+  t:[{q:'How do you know it’s fake?',a:'Grandpa hid a tiny crab in the reeds of EVERY painting he ever made. His little joke. Look at the bottom left. No crab.',clue:'crab'},
+   {q:'Did your family want it sold?',a:'Grandpa’s will says the money goes to the Matanzas School of Art. So yes, I want it sold. Just the REAL one.'},
+   {q:'Anyone acting suspicious?',a:'Ms. Vane, the auctioneer, kept asking who else had made offers. Lots of questions for someone who’s just running the auction.'}]},
+ priya:{name:'Priya Raman',short:'Priya',role:'Art Intern',look:{skin:'#a8714e',hair:'#1a1110',hs:'long',shirt:'#e85d3f',pants:'#2f3a52'},greet:'Please tell me you don’t think I did this.',
+  t:[{q:'You’ve been copying the Heron?',a:'To LEARN! Every art student copies the masters. But I only paint in watercolor. I can’t even be around oil paint — the smell gives me headaches.'},
+   {q:'Where were you last night?',a:'Life drawing class until ten, then home. Twelve people and one very bored model saw me.'},
+   {q:'Noticed anything odd?',a:'Ms. Vane borrowed my oil-paint catalog last week. Said it was “for a client.” Weird, right? She doesn’t paint.',clue:'catalog'}]},
+ odette:{name:'Odette Vane',short:'Odette',role:'Auctioneer',look:{skin:'#f5dcc8',hair:'#7a1f2b',hs:'bun',shirt:'#141414',pants:'#141414'},greet:'Ah. The little detective. And... a dog. In my office. How charming.',
+  t:[{q:'Where were you last night?',a:'Home. Asleep. Like a normal person.',luke:'Luke’s ears go flat. He doesn’t like that answer.'},
+   {id:'flat',q:'Compliment her: “Your auctions are famous.”',a:'Odette preens. “They are, aren’t they? I could sell sand at the beach. Between us, some buyers pay MUCH more when things are done... privately.” She catches herself and smiles too wide.',lock:['acc'],clue:'private'},
+   {id:'acc',q:'Accuse her: “You switched the paintings.”',a:'“How DARE you.” Odette points at the door. You won’t get anything else out of her today.',lock:['flat']},
+   {req:'keylog',q:'(Show her the keycard log)',a:'Her smile freezes. “I... forgot my reading glasses. I came back for them.” Luke sneezes. That’s twice now.'}]},
+ hank:{name:'Hank Bellamy',short:'Hank',role:'Security Guard',look:{skin:'#c99a74',hair:'#555',hs:'short',shirt:'#3a4a5c',pants:'#22262e',acc:['cap'],hat:'#1b2a3a'},greet:'Night shift, day shift, I do it all. Want half a sandwich? No? The dog does.',
+  t:[{q:'Did anyone come in last night?',a:'The badge system logs everything. The keycard log’s right there on the desk — help yourself.'},
+   {q:'Hear anything weird?',a:'Around midnight I heard rolling wheels in the hall. Like a big flat cart. Figured it was the cleaning crew. Except... the cleaning crew comes Thursdays.',clue:'cart'},
+   {q:'What’s Ms. Vane like?',a:'Always in a hurry. Smells like a whole field of lavender.'}]}},
+clues:{tacky:['The paint is still wet','The Heron smudges in the corner. It was painted very recently. It’s a fake.'],lavender:['Smells like lavender','Luke smelled fresh oil paint and lavender on the fake.'],watercolor:['Priya paints in watercolor','Priya’s practice copy is watercolor. The fake is oil.'],note:['The buyer note','“Buyer confirmed. ORIGINAL Heron. Cash. Tuesday, the City Marina, 6 AM.”'],cream:['Lavender hand cream','A half-used tube of lavender hand cream in the auction office desk.'],keylog:['Keycard log','Odette badged in at 11:52 PM and out at 12:31 AM. Nobody else came in.'],crab:['The missing crab','Augustus hid a tiny crab in every painting. The fake has none.'],catalog:['Borrowed paint catalog','Odette borrowed Priya’s oil-paint catalog “for a client.”'],private:['“Private” buyers','Odette let slip that some buyers pay more “privately.”'],cart:['Midnight cart','Hank heard a big flat cart rolling around midnight.']},
+sol:{who:'odette',m:['She wanted to get Priya in trouble','She’s secretly selling the real painting to a private buyer for cash','She wanted to hang it in her own house','She never liked Augustus Reed'],ans:1,ev:['note','keylog','private','cream','catalog']},
+end:'Tuesday, 6 AM, the City Marina, with the fog still on the bay. Officer Dana Ruiz is waiting when Odette shows up carrying a big flat package. The real Heron comes home to the Driftwood Gallery — tiny crab and all. It sells for a record price, and the Matanzas School of Art starts a scholarship in Augustus Reed’s name. The first one goes to Priya. Luke gets his picture in the newspaper. He sneezes in it.'},
+
+{id:'phantom',title:'The Phantom of the Old Auditorium',tag:'Six days to opening night, and everyone swears the theatre is haunted.',color:'#4a5a3a',art:'stage',start:'stage',who:'Who — or what — is the ghost?',
+intro:'It’s tech week for the spring play at the old auditorium at Coquina Prep, built in 1926 and creaky in all the right places. And something is haunting it. Every time the stage goes quiet — the big pause, the tragic death scene — an eerie little sound echoes through the dark: CHIRP. Lights flicker. Props move by themselves. The custodian swears he heard wailing after midnight. The cast says it’s the ghost of Evangeline, a 1926 actress who never got her curtain call. Ms. Brown has called in {n}. Luke has called in his nose.',
+places:[
+{id:'stage',name:'The Stage',kind:'aud',desc:'Red velvet curtains, scuffed boards, and a single bare bulb glowing on a pole at center stage. Ms. Brown paces with a script. Grace sits on the edge of the stage looking deeply tragic.',people:['brown','grace'],
+ search:[{label:'The bulb on the pole',text:'A bare bulb in a little wire cage, left on all night, every night. It’s called a “ghost light” — a real theatre tradition. Some say it’s so ghosts can see to perform. Mostly it’s so nobody falls off the stage in the dark. Either way: that’s the mysterious glow people see after hours.',clue:'ghostlight'}],
+ sniff:{text:'Luke trots to the edge of the stage. Silence. Then — chirp. His ears shoot straight up. He spins toward stage left, nose low to the floor... and the sound stops.',clue:'chirpnear'}},
+{id:'wings',name:'Backstage Wings',kind:'wings',desc:'Ropes, sandbags, a prop table covered in tape outlines, and a fog machine humming quietly in the corner. Atlas is leaning against the wall, being effortlessly handsome at no one in particular.',people:['atlas'],
+ search:[{label:'The prop table',text:'Every prop has a tape outline. The skull is two feet away from its outline. Again. Tucked under it, a sticky note in loopy handwriting: “Moved Yorick AWAY from the mirror. Bad luck!! —G”',clue:'props'},
+  {label:'The fog machine',text:'It’s plugged in and toasty warm, like a little space heater. You lean closer... chirp? You hold your breath. Nothing.',clue:'warm'}],
+ sniff:{req:'chirpnear',alt:'Luke sniffs around the wings, but he doesn’t know what he’s hunting yet. Maybe figure out WHERE the noise comes from first.',text:'Luke creeps up to the warm fog machine, nose twitching. CHIRP. A tiny green cricket hops out of the vent and lands right on his nose. Luke goes cross-eyed. The cricket hops back inside where it’s cozy. Luke looks at you like he has seen a GHOST.',clue:'cricket'}},
+{id:'loft',name:'Costume Loft',kind:'loft',desc:'A slanted attic room stuffed with racks of costumes, hatboxes and a dressmaker’s dummy that is extremely creepy in the dark. Judah sits on a trunk, reading a very thick book.',people:['judah'],
+ search:[{label:'Under the costume rack',text:'Behind a row of Victorian gowns: a long black case with a plaid ribbon on the handle. It’s shaped exactly like a set of bagpipes.',clue:'bagpipes'},
+  {label:'A phone on the shelf',text:'A phone propped against a hatbox, still open to a video: “Easy Vocal Warmups for Nervous Singers.” The lock screen is a picture of a golden retriever in sunglasses. Whose?',clue:'phone'}],
+ sniff:{text:'Luke sniffs a feather boa and sneezes a cloud of pink feathers. He wears one on his ear for the rest of the scene. Fashion.'}},
+{id:'booth',name:'Light Booth',kind:'booth',desc:'A tiny room at the back of the auditorium with a big window looking down on the stage. A light board full of sliders, a stool, and a stack of old programs.',people:[],
+ search:[{label:'The light board',text:'A note taped across the top: “FLICKERING IN ACT 1 = loose cable on dimmer 12!! Electrician coming Friday. Do NOT call it a ghost. —Ms. B”',clue:'flicker'},
+  {label:'An old 1926 program',text:'“The Tempest,” starring Miss Evangeline Ward. Someone has written in the margin, in old-fashioned ink: “Miss Ward missed her curtain call due to a sneezing fit.” So the tragic ghost story is... a sneeze.',clue:'legend'}],
+ sniff:{text:'From up here, Luke can see the whole stage. He sits perfectly still. Then — chirp — his head snaps toward stage left, near the floor.',clue:'chirpnear'}}],
+people:{
+ brown:{name:'Ms. Brown',short:'Ms. Brown',role:'Theatre Teacher & Director',look:{skin:'#d9a27a',hair:'#4a2c1d',hs:'bun',shirt:'#5e7a55',pants:'#2b2b3b',acc:['glasses']},greet:'Places, everyone! ...Oh, it’s you. Thank goodness. My theatre is haunted and we open in six days.',
+  t:[{q:'What’s been happening?',a:'Where do I start? Every quiet scene: CHIRP. Lights flicker in Act One. Props wander off. And our custodian swears he hears wailing at night. Half my cast is wearing garlic.',clue:'hauntings'},
+   {q:'When does the noise happen?',a:'Only in the quiet moments. Never during the big loud numbers. And now that I think about it... only since we started running the fog machine for Act Two.',clue:'quiet'},
+   {q:'Do you believe in the ghost?',a:'Every old theatre has a ghost. Ours is Evangeline, a 1926 actress who supposedly never got her curtain call. I don’t believe in her. I just say “good night, Evangeline” when I lock up. Just in case.'},
+   {q:'Who’s here after hours?',a:'Officially? Nobody. Unofficially? Theatre kids. They’re like raccoons. They always find a way in.'}]},
+ grace:{name:'Grace',short:'Grace',role:'The Star',look:{skin:'#f1c9a5',hair:'#3b2416',hs:'long',shirt:'#b8456b',pants:'#2a2a3a'},greet:'If this ghost ruins my death scene ONE more time, I will haunt IT.',
+  t:[{q:'Have you heard the ghost?',a:'Heard it? It ruined my monologue! I said my most tragic line — “and so, I fade into the night” — and the theatre went CHIRP. The whole cast laughed. I wanted to sink through the stage.'},
+   {id:'honest',q:'Gently: “Have you moved anything backstage?”',a:'Grace sighs dramatically. “Okay. FINE. Yes. Yorick the skull was facing the mirror, and that is terrible luck. I keep moving him. That part’s me, not the ghost. But I did NOT make that noise.”',clue:'gracemoves',lock:['accg']},
+   {id:'accg',q:'Accuse her: “You’re the ghost, aren’t you?”',a:'“Excuse me? I’m the LEAD.” Grace sweeps offstage in one perfect, well-projected exit. You won’t get more from her for a while.',lock:['honest']},
+   {q:'What about the others?',a:'Judah says he’s been “staying late for debate prep,” but debate doesn’t meet on Tuesdays. And Atlas keeps showing up early with his hair all wet like he ran here. Very suspicious. And very... never mind.'}]},
+ judah:{name:'Judah',short:'Judah',role:'Actor & Bagpiper',look:{skin:'#e8c4a4',hair:'#6b4426',hs:'short',shirt:'#1f2f55',pants:'#1f2f55',acc:['tie'],small:true},greet:'Judah. Actor, bagpiper, and president of the Young Republicans club. I’ll keep this brief — although, to be fair, brief is not my brand.',
+  t:[{q:'Where are you after rehearsal?',a:'Debate prep. In the library. With... books.',luke:'Luke stares at the plaid ribbon poking out from under the costume rack. Then back at Judah.'},
+   {req:'bagpipes',q:'(Point at the bagpipe case)',a:'Judah straightens his tie. “Fine. I’ve been practicing bagpipes up here at night. My neighbors complained at home, and the acoustics in this loft are magnificent. That ‘ghostly wailing’? That was “Amazing Grace.” You’re welcome.”',clue:'wailing'},
+   {q:'Do you believe in ghosts?',a:'I believe in evidence, facts, and a well-pressed blazer. Ghosts have none of the above.'},
+   {q:'Could you be the chirping?',a:'Absolutely not. A bagpipe does not CHIRP. A bagpipe ROARS. Frankly, I’m insulted.'}]},
+ atlas:{name:'Atlas',short:'Atlas',role:'Leading Man',look:{skin:'#c68e64',hair:'#2a1a10',hs:'short',shirt:'#2f6f7a',pants:'#2a2a3a'},greet:'Hey. Oh, sick, a dog! What’s his name? ...Luke Skywalker? Legend.',
+  t:[{q:'Have you heard the ghost?',a:'Bro, yes. Every time it’s quiet. It comes from stage left — low, like down by the floor. At first I thought it was my phone.',luke:'Luke has rolled onto his back for belly rubs. Atlas obliges. Luke is no longer investigating anything.',clue:'chirpnear'},
+   {id:'kind',q:'Kindly: “Why are you always here so early?”',a:'Atlas rubs the back of his neck. “Okay, don’t laugh. I’m kind of terrified of my solo. I come in early and sing it to the empty theatre with a warmup video. Please don’t tell anyone. My whole thing is being chill.”',clue:'atlassing',lock:['tease']},
+   {id:'tease',q:'Tease him: “Practicing your smolder?”',a:'Atlas laughs, turns bright red, and suddenly remembers he has to “go stretch.” You won’t get much more from him today.',lock:['kind']},
+   {q:'What happens in Act Two?',a:'The fog scene! It’s gonna be sick. Ms. Brown keeps the fog machine plugged in all week so it’s warmed up. It’s like a little space heater back there.',clue:'warm'}]},
+ ghost:{name:'The Ghost of Evangeline',short:'Evangeline',role:'Legendary phantom (1926)',t:[],draw:'ghost',wrong:'You announce that the ghost of Evangeline did it. Grace screams. Judah demands evidence. Ms. Brown asks, very politely, for proof. You don’t have any. Ghosts don’t leave clues. Something real is making that noise.'},
+ cricket:{name:'A Very Small Cricket',short:'Cricket',role:'Uninvited cast member',t:[],draw:'cricket',after:'cricket'}},
+clues:{hauntings:['The hauntings','1) CHIRP in quiet scenes. 2) Wailing at night. 3) Props moving. 4) Lights flickering. 5) A glow on stage after dark.'],quiet:['Only when it’s quiet','The chirp only happens in quiet scenes, never loud ones — and only since the fog machine started running.'],ghostlight:['The ghost light','A bare bulb left on stage every night — a theatre tradition. That explains the glow.'],props:['The wandering skull','The prop skull keeps moving. Sticky note: “Moved Yorick AWAY from the mirror. Bad luck!! —G”'],gracemoves:['Grace moves the props','Grace admits she moves the skull for good luck. Not a ghost.'],bagpipes:['A bagpipe case','A bagpipe case hidden under the costume rack in the loft.'],wailing:['The “wailing”','Judah practices bagpipes in the loft at night. The wailing was “Amazing Grace.”'],phone:['A warmup video','“Easy Vocal Warmups for Nervous Singers,” left playing on the loft shelf.'],atlassing:['Atlas’s secret','Atlas sneaks in early to practice his solo. He’s nervous. Not a ghost.'],flicker:['The flickering lights','A loose cable on dimmer 12. The electrician comes Friday.'],legend:['The legend of Evangeline','Evangeline “missed her curtain call”... because of a sneezing fit.'],chirpnear:['Where the chirp comes from','Stage left, low, down near the floor.'],warm:['The warm fog machine','The fog machine stage left stays plugged in all week. Warm as a space heater.'],cricket:['THE GHOST!','A tiny cricket living inside the warm fog machine. Chirp.']},
+sol:{who:'cricket',m:['Revenge — it wants the show canceled','It’s secretly working for the ghost of Evangeline','It moved into the warm fog machine, and crickets chirp when it’s warm and quiet','Someone trained it as a prank'],ans:2,ev:['cricket','warm','quiet','chirpnear']},
+end:'You gently scoop the cricket into a paper cup and carry it out to the courtyard garden. Ms. Brown makes it an honorary member of the cast anyway. Atlas sings his solo on opening night and absolutely nails it. Judah plays the bagpipes at curtain call, which nobody asked for and everybody loves. And during Grace’s big death scene, the theatre is perfectly, beautifully silent... until, from somewhere out in the courtyard, very faintly: chirp. The entire cast loses it. Grace takes a bow anyway. Luke takes two.'},
+
+{id:'comet',title:'The Captain Comet Caper',tag:'A priceless comic vanishes from a locked case at a costume party.',color:'#b8456b',art:'shop',start:'floor',
+intro:'Panel & Page Comics, squeezed between a fudge shop and a pirate museum on St. George Street, threw its biggest party ever: a costume parade and, in a locked glass case, the shop’s treasure — a near-perfect copy of Captain Comet #1, worth more than a car. When the lights came back up after the parade, the case was empty. {n} was there in costume anyway. Luke was dressed as a sidekick. (A bandana. He tolerated it.)',
+places:[
+{id:'floor',name:'Shop Floor',kind:'shop',desc:'Walls of comics, a cardboard space hero, streamers from the party, and one very empty glass case.',people:['gus','zara'],
+ search:[{label:'The empty display case',text:'No broken glass. No scratches. The lock was opened with a KEY. And here’s the weird part: the dust inside has no clean rectangle where a comic sat. A comic sitting there for weeks should leave a mark.',clue:'dust'}],
+ sniff:{text:'Luke sniffs the cardboard space hero and decides it is his new nemesis. He barks at it. It does not bark back.'}},
+{id:'reg',name:'Register',kind:'register',desc:'The checkout counter, a jar of free bookmarks, and Nico, the teen who works the register and looks like he hasn’t blinked in an hour.',people:['nico'],
+ search:[{label:'The key hook',text:'A hook labeled “SPARE KEY — CASE.” The key is hanging right there. The register camera points straight at it.',clue:'sparekey'}],
+ sniff:{text:'Luke finds a sticker on the floor. It is now stuck to Luke.'}},
+{id:'back',name:'Back Room',kind:'backroom',desc:'Boxes of back issues stacked to the ceiling. A collector in a velvet blazer waits on a folding chair.',people:['pemberton'],
+ search:[{label:'Gus’s desk',text:'A stack of bills stamped OVERDUE. On top: an insurance claim for “Captain Comet #1 — STOLEN.” It’s already filled out... and dated YESTERDAY.',clue:'claim'}],
+ sniff:{text:'Luke weaves between the boxes, stands on his back legs and paws at a box of Frosted Space Puffs cereal on the top shelf. Inside, in a protective sleeve: Captain Comet #1!',clue:'cereal'}}],
+people:{
+ gus:{name:'Gus Kowalski',short:'Gus',role:'Shop Owner',look:{skin:'#e6b896',hair:'#7a4a28',hs:'bald',shirt:'#d63a3a',pants:'#2b2b3b',acc:['beard']},greet:'Somebody walked off with my baby. My Comet. Twenty years I’ve had that book.',
+  t:[{q:'When did you last see it?',a:'Right before the parade! Checked it myself. Lights down, parade, lights up — gone.',luke:'Luke’s ears twitch. Hmm.'},
+   {q:'Who has keys to the case?',a:'Me, and the spare on the hook by the register. Nico watches that register like a hawk.'},
+   {q:'How’s business?',a:'Great! Never better! Totally fine!',luke:'Luke yawns — the way he does when someone is nervous.'},
+   {req:'claim',q:'(Show him the insurance form)',a:'Gus sits down hard on a box of back issues. “Rent’s three months late. I was going to lose the shop. I thought... insurance pays, nobody gets hurt.”'}]},
+ zara:{name:'Zara Okoye',short:'Zara',role:'Cosplayer',look:{skin:'#5a3825',hair:'#e94fa3',hs:'curly',shirt:'#2d2d8a',pants:'#2d2d8a',acc:['mask'],mask:'#ffd23f'},greet:'Like my costume? I’m Nova Wing. I made the wings out of a broken umbrella!',
+  t:[{q:'Where were you during the parade?',a:'On stage! Center! Being fabulous! Two hundred people took my picture.'},
+   {q:'See anything weird?',a:'Gus wasn’t watching the parade. He’s usually the loudest one cheering. He was standing back by the case before the lights even went down.',clue:'gusbycase'},
+   {q:'Who wanted that comic?',a:'Mr. Pemberton, for sure. He’s been trying to buy it forever.'}]},
+ nico:{name:'Nico Alvarez',short:'Nico',role:'Register Clerk',look:{skin:'#c58c5c',hair:'#2a1a10',hs:'short',shirt:'#ffd23f',pants:'#2b3b5a',acc:['cap'],hat:'#1f6bff'},greet:'I didn’t do it. I didn’t leave the register. I didn’t even take a bathroom break. I am suffering.',
+  t:[{q:'Did the spare key ever move?',a:'Nope. It’s on camera the whole day. Gus could show you the footage... if he wanted to.',clue:'sparekey'},
+   {id:'promise',q:'Promise: “Anything you tell me stays between us.”',a:'Nico lowers his voice. “The comic hasn’t been in that case since TUESDAY. I noticed. Gus said it was ‘out being cleaned.’ Comics don’t get cleaned!”',clue:'empty',lock:['warn']},
+   {id:'warn',q:'Warn him: “Lying to a detective is a big deal.”',a:'Nico goes pale and clams up. “I... I just work the register.”',lock:['promise']}]},
+ pemberton:{name:'Reginald Pemberton',short:'Mr. Pemberton',role:'Collector',look:{skin:'#f3d4c0',hair:'#d9d9d9',hs:'short',shirt:'#5b2a86',pants:'#2a2a2a',acc:['glasses']},greet:'If you’re going to accuse me, young lady, do be quick. I have a bus to catch.',
+  t:[{q:'You wanted the comic badly.',a:'Badly? I offered Gus forty thousand dollars for it last month. He said it “wasn’t for sale at any price.”'},
+   {q:'Why are you in the back room?',a:'Gus asked me to wait here. Said he might have “something to discuss” after the party. Very mysterious.',clue:'wait'},
+   {q:'Where were you during the parade?',a:'Front row. I was the head judge. Ask anyone. I gave Nova Wing a nine.'}]}},
+clues:{dust:['No mark in the dust','The dust in the case has no outline of a comic. It’s been empty for days.'],sparekey:['Spare key never moved','The spare key stayed on its hook, on camera, all day.'],claim:['Insurance claim, dated yesterday','Gus filled out a theft claim the day BEFORE the theft. Plus a pile of overdue bills.'],cereal:['Hidden in a cereal box','Captain Comet #1 was hidden in a cereal box in Gus’s back room.'],gusbycase:['Gus by the case','Zara saw Gus standing by the case before the lights went down.'],empty:['Missing since Tuesday','Nico says the comic hasn’t been in the case since Tuesday.'],wait:['Gus wanted to talk','Gus asked Mr. Pemberton to wait for a “discussion” after the party.']},
+sol:{who:'gus',m:['He wanted to frame Mr. Pemberton','He needed insurance money to save his struggling shop','He wanted to give it to Zara as a prize','He was afraid it would get damaged at the party'],ans:1,ev:['claim','cereal','dust','empty']},
+end:'Gus comes clean before the claim is ever sent. And Mr. Pemberton, it turns out, is a big softie. He buys Captain Comet #1 for forty thousand dollars on one condition: it stays on display at Panel & Page forever, “where kids can see it.” The rent gets paid. Nico gets a raise. Zara wins the costume parade. Luke wins a sticker. It is still stuck to him.'},
+
+{id:'light',title:'The Ghost Lantern of the Castillo',tag:'A lantern blinks from the old fort’s watchtower. The fort closed hours ago.',color:'#2e3f6b',art:'fort',start:'path',
+intro:'The Castillo de San Marcos has guarded Matanzas Bay for more than three hundred years. But all this week, every night at exactly 9 PM — long after the gates are locked — a lantern flickers in one of its old watchtowers. Blink, blink-blink, blink. Then darkness. Half of St. Augustine says it’s the ghost of a Spanish sentry who never went home. {n} doesn’t believe in ghosts. Luke isn’t scared either. (Luke is a little scared.)',
+places:[
+{id:'path',name:'The Bayfront',kind:'night',desc:'The seawall along Avenida Menendez, under the stars. The dark fort looms across the green. A ghost-tour guide is gathering his group by a lantern, and a kid with a fishing pole is watching the bay.',people:['bram','eli'],
+ search:[{label:'A ghost-tour flyer',text:'“SEE THE GHOST LANTERN! Holloway’s Haunted Tours, nightly at 8:45 PM. $15. Ghost NOT guaranteed.” Business must be booming.',clue:'flyer'}],
+ puzzle:{label:'Decode Eli’s blink notes',req:['morsecard','blinks'],answer:'NIGHTWALT',clue:'message'},
+ sniff:{text:'Luke sniffs a crab on the seawall. The crab sniffs back. Both decide to leave it at that.'}},
+{id:'tower',name:'The Watchtower',kind:'lantern',req:'key',lockMsg:'The little side gate to the fort is locked tight. Bram says only the night docent, Haddie Lopez, has a key.',desc:'A tiny stone sentry box high on the fort’s wall. An old iron lantern hangs from a hook, the bay breeze whistles through the arch, and the whole dark harbor spreads out below.',people:[],
+ search:[{label:'The old iron lantern',text:'Someone has tucked a modern battery lamp inside the old iron lantern, with a little switch. Click-click. Taped next to the switch: a card covered in dots and dashes. Morse code!',clue:'morsecard'},
+  {label:'A mug on the windowsill',text:'A mug with a little peppermint tea left in the bottom. It’s painted with tiny anchors.',clue:'mug'}],
+ sniff:{text:'Luke sniffs the switch, the stairs, the mug. Peppermint. Then he sits down and stares out through the arch — across the old city, toward the little cottages on Marine Street.',clue:'peppermint'}},
+{id:'cottage',name:'Haddie’s Cottage',kind:'cottage',desc:'A tiny pastel cottage on Marine Street with a porch swing and a lemon tree. It smells like peppermint tea. A cat glares at Luke from the windowsill.',people:['haddie'],
+ search:[{label:'The knitting basket',text:'A half-knit sweater, sailor blue, with a big letter W on the front. Far too big for Haddie.',clue:'sweater'}],
+ sniff:{text:'Luke finds the cat. The cat finds Luke. Everyone agrees to pretend this never happened.'}},
+{id:'dock',name:'City Marina',kind:'harbor',desc:'Sailboats bobbing in the dark, ropes creaking, the Bridge of Lions lit up across the water, and the harbormaster’s lantern glowing at the end of the dock.',people:['okafor'],
+ search:[{label:'The harbor log book',text:'Every night this week: “9:00 PM — shrimp boat MISS GLORIA, Capt. W. Tate, passes the fort heading out to sea.”',clue:'harborlog'}],
+ sniff:{text:'Luke smells approximately one thousand fish and has the best night of his entire life.'}}],
+people:{
+ bram:{name:'Bram Holloway',short:'Bram',role:'Ghost Tour Guide',look:{skin:'#e9c4a8',hair:'#3b2a1e',hs:'long',shirt:'#262233',pants:'#1b1b1b',acc:['tophat']},greet:'Ooooo! Welcome, mortal, to the haunted streets of the Oldest Ciiity! ...Sorry. Habit. Hi.',
+  t:[{q:'Are YOU making the light blink?',a:'I wish I’d thought of it! Ticket sales are up four hundred percent. But no — I’m right here on the Bayfront with my tour group every night when it happens. Twenty witnesses.',clue:'bramalibi'},
+   {q:'Who can get into the fort at night?',a:'Locked up tight after sunset. Only Haddie Lopez has a key — she’s the volunteer night docent. Lives in a little cottage over on Marine Street.'},
+   {q:'Do you believe in the ghost?',a:'Officially? Absolutely. Unofficially? Ghosts don’t need battery lamps.'}]},
+ eli:{name:'Eli Thompson',short:'Eli',role:'Kid Who Fishes',look:{skin:'#8a5a3c',hair:'#1a1a1a',hs:'curly',shirt:'#3fa7d6',pants:'#3a3a3a',acc:['cap'],hat:'#e0313d'},greet:'You’re the detective? Cool. Is that your dog? Can I pet him? ...Okay, thanks. Ask me stuff.',
+  t:[{q:'Have you seen the ghost lantern?',a:'Every night from the seawall! Exactly 9 PM. I wrote the blinks down last night — a long blink is a dash, a short blink is a dot. Here, take it.',clue:'blinks'},
+   {q:'Anything else weird?',a:'When the lantern blinks, a boat out on the water blinks back. Twice. Like it’s saying “got it.”',clue:'blinkback'},
+   {q:'Do you think it’s a ghost?',a:'Ghosts don’t drink peppermint tea. My grandma says Miss Haddie drinks like nine cups a day.'}]},
+ haddie:{name:'Haddie Lopez',short:'Haddie',role:'Night Docent at the Fort',look:{skin:'#b98463',hair:'#ececf0',hs:'bun',shirt:'#d9534f',pants:'#3b3b55',acc:['glasses']},greet:'Oh! Visitors. Come in, come in. Tea? I only have peppermint.',
+  t:[{q:'May I see the watchtower?',a:'Hmm? Oh — of course, dear. Here’s the key. Nothing up there but three hundred years of dust.',clue:'key'},
+   {q:'Have you seen the ghost lantern?',a:'The ghost lantern? Oh, I... I go to bed very early. Very early. I don’t see much of anything.',luke:'Luke looks at Haddie. Then at you. Then back at Haddie.'},
+   {req:'sweater',q:'Who’s the sweater for?',a:'Haddie’s cheeks go pink. “Oh, that’s... for a friend. A tall friend. Who gets cold out on the water.”'},
+   {req:'message',q:'Say kindly: “Your secret’s safe with me.”',a:'Haddie sets down her tea. “Walt and I met at a dance in the Plaza in 1974. We were too shy then. Now we’re too old to be shy — but still too shy to tell the whole town. So I say goodnight the old-fashioned way.”',clue:'story'}]},
+ okafor:{name:'Ben Okafor',short:'Mr. Okafor',role:'Harbormaster',look:{skin:'#4a2c1d',hair:'#222',hs:'bald',shirt:'#1f3b73',pants:'#1b1b2b',acc:['captain']},greet:'Harbormaster Okafor. Every boat in and out of Matanzas Bay — it goes in my book.',
+  t:[{q:'Any boats out at 9 PM?',a:'Just one, every night: the Miss Gloria, a shrimp boat. Captain Walt Tate. Nicest man on the water. It’s in the log.',clue:'harborlog'},
+   {q:'Tell me about Captain Tate.',a:'Walt? A widower, same as Haddie over on Marine Street. He always asks me if “the light’s working tonight.” Funny question. That fort hasn’t needed a lantern in two hundred years.',clue:'waltasks'},
+   {q:'Any ghost theories?',a:'Forty years on this bay, I’ve seen a lot of strange lights. Every single one had a person behind it.'}]}},
+clues:{flyer:['Ghost-tour flyer','Bram’s tours run nightly at 8:45. The ghost lantern is great for his business.'],bramalibi:['Bram’s alibi','Bram is on the Bayfront with about twenty tour guests every night when the light blinks.'],key:['Watchtower key','Haddie gave you the key to the fort’s watchtower. She’s the only one who has one.'],morsecard:['Morse code card','A Morse code card taped next to a battery lamp hidden in the old iron lantern.'],mug:['Peppermint tea mug','An anchor-painted mug of peppermint tea in the watchtower.'],peppermint:['Peppermint trail','Luke smelled peppermint on the switch and stared toward Marine Street — where Haddie lives.'],sweater:['The W sweater','Haddie is knitting a big sailor-blue sweater with a W on it.'],blinks:['Eli’s blink notes','-. .. --. .... -  /  .-- .- .-.. -'],blinkback:['The boat blinks back','A boat on the water flashes twice after each ghost light.'],harborlog:['Harbor log','Shrimp boat MISS GLORIA, Capt. W. Tate, passes the fort at 9 PM every night.'],waltasks:['Walt asks about the light','Captain Walt Tate always asks if “the light’s working tonight.”'],message:['Decoded!','The blinks spell: NIGHT WALT. Someone is saying goodnight to Walt.'],story:['Haddie’s story','Haddie and Walt met at a dance in the Plaza in 1974.']},
+sol:{who:'haddie',m:['She wants to scare tourists away from the fort','She’s saying goodnight in Morse code to her secret sweetheart, Captain Walt','She’s helping Bram sell ghost tours','She’s signaling smugglers'],ans:1,ev:['message','peppermint','mug','sweater','harborlog','waltasks','key']},
+end:'You don’t tell the town who the ghost is. You don’t have to. The next Saturday, there’s a dance under the white gazebo in the Plaza de la Constitución. Haddie arrives in her best red coat — and Captain Walt Tate shows up in a sailor-blue sweater with a big W on the front. And the ghost lantern still blinks from the Castillo every night at nine. Bram’s tours are still sold out. Some mysteries are better solved quietly. Luke agrees. Luke would also like some peppermint tea, please.'},
+
+{id:'bakery',title:'The Croissant Crime Wave',tag:'Sixty croissants stolen in five days. Luke is VERY interested.',color:'#c9864a',art:'bakery',start:'front',
+intro:'Every morning at 5 AM, over on Anastasia Island, Rosa Delgado pulls twelve golden croissants out of the oven at Sugar & Salt Bakery and sets them by the back window to cool. Every morning by 6 AM, the tray is EMPTY. Five days in a row. Sixty croissants. Rosa is furious, the town is croissant-less, and {n} has taken the case. Luke has taken it very personally.',
+places:[
+{id:'front',name:'Bakery Counter',kind:'bakery',desc:'Pink walls, warm bread smell, and a sad sign in the case: “SORRY — NO CROISSANTS UNTIL THE THIEF IS CAUGHT.”',people:['rosa','june'],
+ search:[{label:'The pastry case',text:'Muffins, cookies, one lonely baguette. No croissants anywhere. Luke whimpers softly.'}],
+ sniff:{text:'Luke presses his nose against the glass and leaves a smudge the size of a pancake. June sighs and grabs the glass cleaner.'}},
+{id:'kitchen',name:'Back Kitchen',kind:'kitchen',desc:'Ovens, flour on every surface, and an empty cooling rack under an open window.',people:[],
+ search:[{label:'The cooling rack by the window',text:'The window opens onto the back alley. There are flaky crumbs on the sill — on the OUTSIDE.',clue:'crumbs'},
+  {label:'Rosa’s schedule on the wall',text:'5:00 — croissants out. 5:15 to 6:00 — Rosa and June up front making coffee. 6:00 — doors open. Nobody watches the rack for 45 minutes.',clue:'schedule'}],
+ sniff:{text:'Luke sniffs the empty rack with deep, tragic longing. Then he puts his paws on the sill and looks out the window, into the alley.'}},
+{id:'alley',name:'Back Alley',kind:'alley',desc:'A narrow alley behind the bakery. A delivery van, some trash cans, and a little gate into the yard next door.',people:['dale'],
+ search:[{label:'The little gate',text:'The gate between the alley and the yard next door. The latch has a greasy, buttery thumbprint on it.',clue:'latch'}],
+ sniff:{text:'Luke’s nose goes into overdrive: window... alley... through the gate... straight up the porch steps next door, where he flops down on a doormat sprinkled with flaky golden crumbs. He looks up at you, like: “Well?”',clue:'porch'}},
+{id:'porch',name:'Mr. Kettleman’s Porch',kind:'porch',desc:'The house next door. A doormat that says GO AWAY. A man in a plaid bathrobe frowning at you from the doorway.',people:['kettleman'],
+ search:[{label:'The recycling bin',text:'An empty jar of apricot jam. And another. And another. FIVE empty jars of apricot jam, all from this week.',clue:'jam'},
+  {label:'A letter taped to the mailbox',text:'A copy of a complaint to the town: “The bakery smell wakes me at 5 AM EVERY MORNING. Buttery. Warm. Unbearable. Something must be done. — H. Kettleman”',clue:'letter'}],
+ sniff:{text:'Luke sniffs the door. The door smells like butter. Honestly, everything here smells like butter.'}}],
+people:{
+ rosa:{name:'Rosa Delgado',short:'Rosa',role:'Baker',look:{skin:'#c88b5e',hair:'#2a1810',hs:'bun',shirt:'#ffffff',pants:'#3a3a4a',acc:['chef']},greet:'Sixty croissants! Do you know how much butter that is? I’ll tell you: a LOT.',
+  t:[{q:'When do they disappear?',a:'Between 5:15 and 6. I’m up front making coffee with June. When I go back — poof.'},
+   {q:'Do you have any enemies?',a:'Enemies? I bake bread! Well... Mr. Kettleman next door wrote a complaint to the town. Says my bakery smells too much. Too much! Of CROISSANTS!'},
+   {q:'What about Dale, the delivery guy?',a:'Dale brings flour Mondays and Thursdays. Sweet man. Allergic to wheat, if you can believe it.'}]},
+ june:{name:'June Matsuda',short:'June',role:'Barista',look:{skin:'#f0cfae',hair:'#2fa596',hs:'short',shirt:'#7d4fbf',pants:'#2a2a3a'},greet:'Hi! I make the coffee. I did NOT eat the croissants. I don’t even LIKE croissants. Okay, I like them.',
+  t:[{q:'Where are you from 5:15 to 6?',a:'Right here with Rosa, the whole time. Coffee, register, pastry case. Together.',clue:'junealibi'},
+   {q:'Seen anyone around early?',a:'Mr. Kettleman’s light is always on by five. He’s up super early for a guy who complains about getting woken up.'},
+   {id:'treat',q:'Offer her one of Luke’s treats as a peace offering',a:'June laughs. “Okay, okay. Between us? Yesterday I saw Mr. Kettleman on his porch at like 5:40 in his bathrobe. Licking his fingers. I didn’t want to get anyone in trouble.”',clue:'robe',lock:['grill']},
+   {id:'grill',q:'Grill her: “Are you hiding something?”',a:'June crosses her arms. “I said what I said. I have lattes to make.”',lock:['treat']}]},
+ dale:{name:'Dale Hooper',short:'Dale',role:'Delivery Driver',look:{skin:'#e2b48f',hair:'#a0522d',hs:'short',shirt:'#f28c28',pants:'#2b3b5a',acc:['cap','beard'],hat:'#3a2b26'},greet:'Flour delivery! Fifty-pound bags. Ask me anything, but quick — I’m double-parked.',
+  t:[{q:'Did you take the croissants?',a:'Me? I’m allergic to wheat! One croissant and I puff up like a blowfish. I just carry the flour.',clue:'dalewheat'},
+   {q:'Where were you this week?',a:'Here at 5:30 today, it’s Thursday. But Tuesday and Wednesday I wasn’t even in St. Augustine. And the croissants still vanished, right?'},
+   {q:'Seen anyone in the alley?',a:'Just a guy in a plaid bathrobe going through that little gate. Figured he lived there.',clue:'bathrobe'}]},
+ kettleman:{name:'Harold Kettleman',short:'Mr. Kettleman',role:'Grumpy Neighbor',look:{skin:'#efc9b0',hair:'#dcdcdc',hs:'bald',shirt:'#8b2d2d',pants:'#5b2020',acc:['glasses']},greet:'What. What do you want. And why is that dog looking at me like that?',
+  t:[{q:'How do you feel about the bakery?',a:'It’s a nuisance! The SMELL! Every morning! Warm butter and sugar floating right in my window. It’s torture.'},
+   {q:'Where are you at 5:30 AM?',a:'Asleep! Obviously! Like a— like a log.',luke:'Luke licks a crumb off Mr. Kettleman’s slipper. Mr. Kettleman goes very, very still.'},
+   {req:'jam',q:'(Ask about the five empty jam jars)',a:'“I... enjoy toast.” You can see his whole kitchen from the doorway. He does not own a toaster.'},
+   {req:'porch',q:'(Point at the crumbs on his doormat)',a:'Mr. Kettleman’s shoulders sag. “Fine. FINE. I complained about that smell for a YEAR. How could I walk in there and buy one? Do you know how embarrassing that would be?”'}]}},
+clues:{crumbs:['Crumbs outside','Flaky crumbs on the OUTSIDE of the kitchen windowsill.'],schedule:['The bakery schedule','Croissants out at 5:00. Rosa and June are up front 5:15–6:00. Nobody watches the rack.'],latch:['Buttery latch','A buttery thumbprint on the gate to the yard next door.'],porch:['Crumbs on the doormat','Luke followed the scent from the window, through the gate, to Mr. Kettleman’s porch.'],jam:['Five jam jars','Five empty jars of apricot jam in Kettleman’s recycling, all this week.'],letter:['The complaint letter','Kettleman says the smell wakes him at 5 AM every day. So he’s AWAKE then.'],junealibi:['June’s alibi','June is up front with Rosa the whole time.'],robe:['Kettleman on the porch','June saw Kettleman on his porch at 5:40, licking his fingers.'],dalewheat:['Dale is allergic to wheat','Dale can’t eat croissants — and he wasn’t in town Tuesday or Wednesday.'],bathrobe:['Plaid bathrobe at the gate','Dale saw a man in a plaid bathrobe going through the gate.']},
+sol:{who:'kettleman',m:['He wants to put the bakery out of business','He secretly loves croissants but was too embarrassed to buy them after complaining','He was feeding them to seagulls','He was selling them online'],ans:1,ev:['porch','robe','bathrobe','jam','latch']},
+end:'Rosa doesn’t call the police. She marches next door with a fresh tray and says, “Harold. You could have just ASKED.” Now Mr. Kettleman has a standing order — two croissants, every morning, 6:01 AM, paid in full — and he’s working off the other fifty-eight by washing dishes. He’s surprisingly good at it. The bakery adds a new item to the menu: THE KETTLEMAN SPECIAL, a croissant with apricot jam. It’s the bestseller. Luke gets the crumbs. All of them.'}
+];
+
+/* ---------- state ---------- */
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||typeof S!=='object')S={name:'Margaux',cases:{}};if(!S.cases)S.cases={};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let cur=null,talkP=null,talkMsg='',talkLuke='',nbTab='clues',accFb='';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nm=()=>esc((S.name||'').trim()||'Margaux');
+const T=s=>s.replace(/\{n\}/g,nm());
+const C=()=>CASES.find(c=>c.id===cur);
+const cs=(id=cur)=>S.cases[id]||(S.cases[id]={found:[],used:[],met:[],seen:[],place:null,wrong:0,solved:false,stars:0,notes:'',narr:''});
+const place=id=>C().places.find(p=>p.id===id);
+const has=id=>cs().found.includes(id);
+const app=document.getElementById('app'),ov=document.getElementById('ov'),toastEl=document.getElementById('toast');
+
+/* ---------- drawing ---------- */
+const SW='stroke="#3a2b26" stroke-width="2.6" stroke-linejoin="round"';
+function fig(p){
+  const a=p.acc||[],pants=p.pants||'#33334a';let g='';
+  g+=`<rect x="34" y="148" width="14" height="60" rx="3" fill="${pants}" ${SW}/><rect x="52" y="148" width="14" height="60" rx="3" fill="${pants}" ${SW}/>`;
+  g+=`<ellipse cx="40" cy="210" rx="11" ry="5.5" fill="${INK}"/><ellipse cx="60" cy="210" rx="11" ry="5.5" fill="${INK}"/>`;
+  g+=`<rect x="15" y="72" width="12" height="62" rx="6" fill="${p.shirt}" ${SW}/><rect x="73" y="72" width="12" height="62" rx="6" fill="${p.shirt}" ${SW}/>`;
+  g+=`<circle cx="21" cy="138" r="6.5" fill="${p.skin}" ${SW}/><circle cx="79" cy="138" r="6.5" fill="${p.skin}" ${SW}/>`;
+  g+=`<path d="M27 80Q27 66 41 66H59Q73 66 73 80L75 154H25Z" fill="${p.shirt}" ${SW}/>`;
+  if(p.over)g+=`<path d="M36 97L33 67M64 97L67 67" stroke="${INK}" stroke-width="9" stroke-linecap="round"/><path d="M36 97L33 67M64 97L67 67" stroke="${pants}" stroke-width="5" stroke-linecap="round"/><path d="M33 95H67V154H33Z" fill="${pants}" ${SW}/><rect x="42" y="106" width="16" height="13" rx="2" fill="none" stroke="#2a4f8a" stroke-width="2"/><circle cx="37" cy="99" r="3" fill="#ffd23f" stroke="${INK}" stroke-width="1.5"/><circle cx="63" cy="99" r="3" fill="#ffd23f" stroke="${INK}" stroke-width="1.5"/>`;
+  if(a.includes('tie'))g+=`<path d="M42 66L50 76L58 66Z" fill="#fff" ${SW}/><path d="M47 72H53L55 100L50 106L45 100Z" fill="#c0233b" ${SW}/><path d="M27 80L42 66L50 96ZM73 80L58 66L50 96Z" fill="#1f2f55" opacity=".55"/>`;
+  g+=`<rect x="44" y="56" width="12" height="14" fill="${p.skin}" ${SW}/>`;
+  const h=p.hair;
+  if(p.hs==='long')g+=`<path d="M27 36Q26 12 50 12Q74 12 73 36L77 90Q50 99 23 90Z" fill="${h}" ${SW}/>`;
+  if(p.hs==='pony')g+=`<path d="M68 26Q92 36 86 82Q78 62 66 44Z" fill="${h}" ${SW}/>`;
+  if(p.hs==='bun')g+=`<circle cx="50" cy="13" r="11" fill="${h}" ${SW}/>`;
+  g+=`<circle cx="50" cy="40" r="22" fill="${p.skin}" ${SW}/>`;
+  g+=`<circle cx="38" cy="49" r="4" fill="#ff7a8a" opacity=".35"/><circle cx="62" cy="49" r="4" fill="#ff7a8a" opacity=".35"/>`;
+  if(a.includes('mask'))g+=`<path d="M30 38Q41 32 48 39Q50 41 52 39Q59 32 70 38Q68 48 58 47Q52 46 50 44Q48 46 42 47Q32 48 30 38Z" fill="${p.mask}" ${SW}/>`;
+  const ec=a.includes('mask')?'#fff':INK;
+  g+=`<circle cx="42" cy="42" r="2.8" fill="${ec}"/><circle cx="58" cy="42" r="2.8" fill="${ec}"/><path d="M44 51Q50 56 56 51" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+  if(a.includes('beard'))g+=`<path d="M29 44Q31 66 50 68Q69 66 71 44Q66 55 50 55Q34 55 29 44Z" fill="${h}" ${SW}/><path d="M45 52Q50 54 55 52" stroke="${INK}" stroke-width="2.4" fill="none"/>`;
+  if(p.hs==='short'||p.hs==='pony'||p.hs==='bun')g+=`<path d="M28 38Q27 15 50 15Q73 15 72 38Q66 26 52 25Q38 26 28 38Z" fill="${h}" ${SW}/>`;
+  if(p.hs==='long')g+=`<path d="M28 41Q27 14 50 14Q73 14 72 41Q69 25 55 22Q44 31 28 41Z" fill="${h}" ${SW}/>`;
+  if(p.hs==='curly')g+=[[30,33],[34,22],[44,16],[56,16],[66,22],[70,33]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9" fill="${h}" ${SW}/>`).join('');
+  if(p.hs==='bald')g+=`<path d="M28.5 46Q26 36 31 31L33 45Z" fill="${h}" ${SW}/><path d="M71.5 46Q74 36 69 31L67 45Z" fill="${h}" ${SW}/>`;
+  if(a.includes('glasses'))g+=`<circle cx="42" cy="42" r="6.5" fill="none" stroke="${INK}" stroke-width="2.2"/><circle cx="58" cy="42" r="6.5" fill="none" stroke="${INK}" stroke-width="2.2"/><path d="M48.5 42H51.5" stroke="${INK}" stroke-width="2.2"/>`;
+  if(a.includes('cap'))g+=`<path d="M28 31Q28 13 50 13Q72 13 72 31Z" fill="${p.hat||'#333'}" ${SW}/><path d="M50 29L87 31Q85 36 50 33Z" fill="${p.hat||'#333'}" ${SW}/>`;
+  if(a.includes('tophat'))g+=`<rect x="35" y="-12" width="30" height="30" fill="#1b1b1b" ${SW}/><rect x="24" y="16" width="52" height="6" rx="2" fill="#1b1b1b" ${SW}/><rect x="35" y="10" width="30" height="5" fill="#8b1d2a"/>`;
+  if(a.includes('captain'))g+=`<path d="M27 26Q27 7 50 7Q73 7 73 26Z" fill="#fff" ${SW}/><rect x="27" y="22" width="46" height="7" fill="#1f3b73" ${SW}/><path d="M32 29Q50 37 68 29" fill="${INK}" stroke="${INK}" stroke-width="3"/><circle cx="50" cy="15" r="3" fill="#ffd23f" stroke="${INK}" stroke-width="1.5"/>`;
+  if(a.includes('beret'))g+=`<ellipse cx="45" cy="19" rx="27" ry="10" fill="#c0233b" ${SW}/><circle cx="45" cy="9" r="3" fill="#c0233b" ${SW}/>`;
+  if(a.includes('chef'))g+=`<rect x="31" y="10" width="38" height="12" fill="#fff" ${SW}/><circle cx="38" cy="4" r="10" fill="#fff" ${SW}/><circle cx="62" cy="4" r="10" fill="#fff" ${SW}/><circle cx="50" cy="-2" r="11" fill="#fff" ${SW}/>`;
+  return g;
+}
+function luke(){
+  const A='#efa465',D='#c97a3e',L='#f8c896';
+  const B=[[44,60,15],[60,60,16],[30,64,14],[42,76,13],[62,76,13],[74,56,12],[88,40,18],[80,26,10],[94,24,10],[102,34,8]];
+  const legs=`<rect x="30" y="76" width="12" height="27" rx="5"/><rect x="62" y="76" width="12" height="27" rx="5"/>`;
+  const cir=B.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  const tl=[[20,52,9],[13,43,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('');
+  return `<g class="wag"><g fill="${INK}" stroke="${INK}" stroke-width="6">${tl}</g><g fill="${A}">${tl}</g></g>`+
+   `<g fill="${INK}" stroke="${INK}" stroke-width="6">${cir}${legs}</g><g fill="${A}">${cir}${legs}</g>`+
+   `<circle cx="36" cy="68" r="5" fill="${D}" opacity=".35"/><circle cx="54" cy="66" r="5" fill="${D}" opacity=".35"/>`+
+   `<circle cx="97" cy="48" r="9" fill="${L}"/><ellipse cx="78" cy="47" rx="8" ry="15" fill="${D}" stroke="${INK}" stroke-width="2.6" transform="rotate(14 78 47)"/>`+
+   `<path d="M74 52Q82 62 94 57" fill="none" stroke="#e0313d" stroke-width="5" stroke-linecap="round"/><circle cx="84" cy="61" r="3.6" fill="#ffd23f" stroke="${INK}" stroke-width="1.6"/>`+
+   `<circle cx="86" cy="37" r="3.3" fill="${INK}"/><circle cx="97" cy="36" r="3" fill="${INK}"/><circle cx="87" cy="36" r="1.1" fill="#fff"/><circle cx="98" cy="35" r="1" fill="#fff"/>`+
+   `<ellipse cx="104" cy="45" rx="4.6" ry="3.6" fill="${INK}"/><path d="M96 53Q100 57 105 52" fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round"/>`;
+}
+const lukeSvg=()=>`<svg viewBox="0 0 116 108" aria-hidden="true">${luke()}</svg>`;
+const DRAW={ghost:()=>`<path d="M22 96V40Q22 4 50 4Q78 4 78 40V96L70 88L62 96L54 88L46 96L38 88L30 96Z" fill="#fbfaf6" ${SW}/><ellipse cx="40" cy="38" rx="5" ry="8" fill="#3a2b26"/><ellipse cx="60" cy="38" rx="5" ry="8" fill="#3a2b26"/><ellipse cx="50" cy="58" rx="6" ry="8" fill="#3a2b26"/>`+[30,40,50,60,70].map((x,i)=>`<circle cx="${x}" cy="${72+Math.abs(i-2)*-3+6}" r="3.4" fill="#f3ead8" stroke="#3a2b26" stroke-width="1.2"/>`).join(''),cricket:()=>`<path d="M58 22Q76 -6 92 4M54 22Q60 -10 80 -8" stroke="#3a2b26" stroke-width="2" fill="none"/><path d="M30 60L18 84M40 62L36 86M60 60L76 40L84 84" stroke="#3a2b26" stroke-width="3" fill="none" stroke-linejoin="round"/><ellipse cx="40" cy="52" rx="28" ry="14" fill="#6e9a3e" ${SW}/><path d="M18 48Q40 36 62 46" stroke="#4f7a2a" stroke-width="3" fill="none"/><circle cx="66" cy="40" r="12" fill="#7fb04a" ${SW}/><circle cx="70" cy="37" r="3.2" fill="#3a2b26"/><circle cx="71" cy="36" r="1" fill="#fff"/><path d="M68 47Q72 49 75 46" stroke="#3a2b26" stroke-width="1.6" fill="none"/>`};
+const bust=p=>`<svg viewBox="6 -14 88 100" aria-hidden="true">${p.draw?DRAW[p.draw]():fig(p.look)}</svg>`;
+
+const STAR=[[40,30],[120,70],[210,20],[300,55],[390,25],[470,80],[560,35],[640,65],[720,20],[760,95],[90,110],[520,120],[680,140],[160,150],[350,130]];
+const stars=()=>STAR.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff7c2"/>`).join('');
+const K='stroke="#3a2b26" stroke-width="4"';
+const DEFS=`<defs><pattern id="ht" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#000" opacity=".13"/></pattern>
+<pattern id="brick" width="60" height="30" patternUnits="userSpaceOnUse"><rect width="60" height="30" fill="none"/><path d="M0 29.5H60M30 0V15M0 15H60M0 15V30M60 15V30" stroke="#000" stroke-opacity=".25" stroke-width="3"/></pattern>
+<pattern id="tile" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 39.5H40M39.5 0V40" stroke="#000" stroke-opacity=".12" stroke-width="2"/></pattern>
+<pattern id="chk" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#f1e6d2"/><rect width="20" height="20" fill="#2a2433"/><rect x="20" y="20" width="20" height="20" fill="#2a2433"/></pattern>
+<linearGradient id="nite" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1736"/><stop offset="1" stop-color="#2d4a8a"/></linearGradient>
+<radialGradient id="vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#3a2b26" stop-opacity="0"/><stop offset="1" stop-color="#2a1d18" stop-opacity=".38"/></radialGradient><pattern id="coq" width="26" height="22" patternUnits="userSpaceOnUse"><circle cx="5" cy="6" r="1.6" fill="#8a7458" opacity=".5"/><circle cx="17" cy="15" r="1.2" fill="#8a7458" opacity=".45"/><path d="M11 4q3 -2 5 1" stroke="#8a7458" stroke-width="1" fill="none" opacity=".5"/></pattern><linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a7a"/><stop offset="1" stop-color="#ffe0b0"/></linearGradient></defs>`;
+const moss=(x,y,n)=>{let s='';for(let i=0;i<n;i++){const xx=x+i*14,l=40+((i*37)%50);s+=`<path d="M${xx} ${y}q${(i%2?6:-6)} ${l/2} 0 ${l}q${(i%2?-4:4)} ${l/4} 2 ${l/2}" stroke="#8fa38a" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>`}return s};
+const castillo=(x,y,lit)=>`<path d="M${x} ${y+70}L${x+20} ${y}H${x+330}L${x+350} ${y+70}Z" fill="#3b4256" stroke="#1a1d2a" stroke-width="3"/><path d="M${x+20} ${y}V${y-8}H${x+330}V${y}" fill="none" stroke="#1a1d2a" stroke-width="3"/>`+[40,120,200,280].map(d=>`<rect x="${x+d}" y="${y-16}" width="22" height="10" fill="#3b4256" stroke="#1a1d2a" stroke-width="2"/>`).join('')+`<path d="M${x+300} ${y-8}V${y-44}H${x+326}V${y-8}Z" fill="#454d64" stroke="#1a1d2a" stroke-width="3"/><path d="M${x+296} ${y-44}L${x+313} ${y-62}L${x+330} ${y-44}Z" fill="#454d64" stroke="#1a1d2a" stroke-width="3"/><rect x="${x+307}" y="${y-36}" width="12" height="14" rx="6" fill="${lit?'#ffe08a':'#1a1d2a'}"/>`+(lit?`<circle cx="${x+313}" cy="${y-29}" r="26" fill="#ffe08a" opacity=".25"/>`:'');
+const bridge=(y)=>`<path d="M0 ${y}H800" stroke="#1d2438" stroke-width="8"/>`+[60,180,300,420,540,660,780].map(x=>`<path d="M${x-55} ${y+4}Q${x} ${y+40} ${x+55} ${y+4}" fill="none" stroke="#1d2438" stroke-width="5"/>`).join('')+`<rect x="380" y="${y-34}" width="14" height="34" fill="#1d2438"/><rect x="420" y="${y-34}" width="14" height="34" fill="#1d2438"/>`+[100,240,560,700].map(x=>`<circle cx="${x}" cy="${y-10}" r="3" fill="#ffe08a"/>`).join('');
+const wall=c=>`<rect width="800" height="300" fill="${c}"/>`;
+const flr=c=>`<rect y="300" width="800" height="80" fill="${c}"/><path d="M0 300H800" ${K}/>`;
+const tx=x=>[256-(x-70)*16/190,300+(x-70)*16/190];
+function scene(k){
+  let s='';
+  switch(k){
+  case 'stage':s=wall('#2b1846')+`<polygon points="470,0 560,0 770,300 260,300" fill="#ffe680" opacity=".2"/>`+flr('#9a6532')+`<path d="M0 0H150Q128 150 162 300H0Z" fill="#c4213b" ${K}/><path d="M800 0H650Q672 150 638 300H800Z" fill="#c4213b" ${K}/>`+[40,82,120,684,722,762].map(x=>`<path d="M${x} 40Q${x-12} 170 ${x+6} 300" stroke="#8e1329" stroke-width="6" fill="none"/>`).join('')+`<path d="M0 0H800V36Q600 70 400 36Q200 70 0 36Z" fill="#a51a31" ${K}/><path d="M560 0V120" stroke="${INK}" stroke-width="3"/><rect x="548" y="118" width="24" height="16" rx="4" fill="#666" ${K}/>`;break;
+  case 'aud':s=scene('stage').replace('opacity=".2"','opacity=".08"')+`<circle cx="330" cy="150" r="46" fill="#ffe08a" opacity=".22"/><path d="M330 300V162" stroke="${INK}" stroke-width="5"/><path d="M306 300H354" stroke="${INK}" stroke-width="6"/><circle cx="330" cy="150" r="12" fill="#fff4c0" stroke="${INK}" stroke-width="2.5"/><path d="M318 142Q330 128 342 142M318 158Q330 172 342 158M330 136V164" stroke="${INK}" stroke-width="2" fill="none"/>`;break;
+  case 'wings':s=scene('backstage')+`<path d="M210 0V300M226 0V300" stroke="#8a6a4a" stroke-width="4"/><rect x="204" y="250" width="26" height="30" rx="6" fill="#9a8466" stroke="${INK}" stroke-width="2.5"/><rect x="280" y="250" width="92" height="50" rx="6" fill="#4b5563" ${K}/><rect x="370" y="262" width="20" height="14" fill="#374151" stroke="${INK}" stroke-width="3"/><circle cx="300" cy="275" r="6" fill="#ff6b6b"/><path d="M394 268q16 -10 30 0q14 10 28 -2" stroke="#e5e7eb" stroke-width="8" fill="none" opacity=".6" stroke-linecap="round"/><path d="M282 296Q250 310 230 300" stroke="${INK}" stroke-width="3" fill="none"/>`;break;
+  case 'loft':s=wall('#c9a98a')+`<path d="M0 0H800V40L520 0Z" fill="#8a6a4a"/><path d="M0 0L300 70H800V0" fill="#7a5a3e" ${K}/><circle cx="420" cy="40" r="0"/>`+flr('#7b5a3c')+`<path d="M200 100H780" stroke="${INK}" stroke-width="6"/>`+['#b8456b','#6b4f8f','#e9b949','#2f6f7a','#c9864a','#5e7a55','#f6d9c7','#b8456b','#2e3f6b','#e9b949'].map((c,i)=>`<path d="M${212+i*56} 100L${200+i*56} 118H${236+i*56}L${224+i*56} 100M${200+i*56} 118L${192+i*56} 220H${244+i*56}L${236+i*56} 118Z" fill="${c}" stroke="${INK}" stroke-width="2.5"/>`).join('')+`<rect x="270" y="256" width="110" height="44" rx="6" fill="#6b4426" ${K}/><path d="M270 272H380" stroke="#e9b949" stroke-width="4"/>`;break;
+  case 'booth':s=wall('#2a2533')+`<rect x="200" y="40" width="580" height="170" rx="6" fill="#3a2b26" ${K}/><rect x="214" y="54" width="552" height="142" fill="#1d1620"/><path d="M300 196Q490 120 680 196Z" fill="#5a3a2a"/><circle cx="490" cy="160" r="60" fill="#ffe08a" opacity=".22"/><path d="M214 54H330V196H214ZM650 54H766V196H650Z" fill="#8e1329"/><rect x="486" y="150" width="6" height="40" fill="#ffe08a"/>`+flr('#3a3440')+`<rect x="200" y="232" width="360" height="68" fill="#4b4453" ${K}/>`+[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<path d="M${220+i*28} 244V286" stroke="#1d1620" stroke-width="4"/><rect x="${214+i*28}" y="${250+(i*13)%28}" width="12" height="8" rx="2" fill="${i%3?'#e9b949':'#b8456b'}"/>`).join('');break;
+  case 'backstage':s=wall('#6b4136')+`<rect width="800" height="300" fill="url(#brick)"/>`+flr('#3c3a44')+`<path d="M250 110H520M262 110V300M508 110V300" fill="none" stroke="${INK}" stroke-width="7"/>`+[[300,'none'],[350,'#3fa7d6'],[400,'#e0457b'],[455,'#7a5cff']].map(([x,c])=>`<path d="M${x} 110V118M${x-16} 132L${x} 118L${x+16} 132Z" fill="none" stroke="${INK}" stroke-width="3"/>`+(c==='none'?`<circle cx="${x-6}" cy="146" r="2" fill="#dfe3ff"/><circle cx="${x+8}" cy="160" r="2" fill="#dfe3ff"/><circle cx="${x}" cy="176" r="2" fill="#dfe3ff"/>`:`<path d="M${x-18} 132H${x+18}L${x+24} 230H${x-24}Z" fill="${c}" ${K}/>`)).join('');break;
+  case 'room':s=wall('#f1b9c0')+flr('#7b4a2e')+`<rect x="200" y="50" width="200" height="150" rx="6" fill="#cfe8f2" ${K}/>`+[215,250,285,320,355,385].map(x=>`<circle cx="${x}" cy="50" r="9" fill="#fff6a8" ${K}/>`).join('')+`<rect x="185" y="210" width="230" height="22" fill="#a0673f" ${K}/><rect x="600" y="28" width="80" height="44" fill="#c9ccd4" ${K}/><path d="M612 40H668M612 50H668M612 60H668" stroke="${INK}" stroke-width="3"/><text x="640" y="96" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="22" fill="${INK}">ROOM B</text>`;break;
+  case 'lobby':s=wall('#7d2738')+`<rect y="300" width="800" height="80" fill="url(#chk)"/><path d="M0 300H800" ${K}/>`+`<rect x="210" y="40" width="120" height="170" fill="#1d1a3a" ${K}/><circle cx="270" cy="110" r="30" fill="#ffd23f" ${K}/><path d="M245 130L200 170" stroke="#ffd23f" stroke-width="8"/><text x="270" y="194" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="26" fill="#ffd23f">COMET!</text><rect x="690" y="40" width="96" height="140" fill="#ffd23f" ${K}/><text x="738" y="100" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="26" fill="${INK}">NOW</text><text x="738" y="128" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="26" fill="${INK}">SHOWING</text>`;break;
+  case 'gallery':s=wall('#efe4d0')+`<rect width="800" height="300" fill="url(#coq)"/>`+flr('#b08a5a')+`<rect x="210" y="30" width="190" height="130" fill="#d9a441" ${K}/><rect x="224" y="44" width="162" height="102" fill="#9fd3e6"/><circle cx="350" cy="80" r="16" fill="#ffd98a"/><path d="M290 140V96Q290 76 306 72L314 60" fill="none" stroke="#f4f4f4" stroke-width="7" stroke-linecap="round"/><path d="M224 140H386" stroke="#4a8a5a" stroke-width="10"/><rect x="460" y="40" width="90" height="70" fill="#e85d3f" ${K}/><rect x="680" y="40" width="100" height="120" fill="#2fa596" ${K}/>`;break;
+  case 'studio':s=wall('#dbe6ea')+flr('#8a6a4a')+`<rect x="600" y="28" width="170" height="120" fill="#a8d8ef" ${K}/><path d="M685 28V148M600 88H770" ${K}/><path d="M250 300L290 120M330 300L290 120M290 120V300" stroke="#7b4a2e" stroke-width="7"/><rect x="236" y="120" width="110" height="90" fill="#fff" ${K}/><path d="M250 190Q290 140 330 190" stroke="#5aa9d6" stroke-width="10" fill="none" opacity=".7"/>`;break;
+  case 'office':s=wall('#3e5c6c')+flr('#5a4636')+`<rect x="210" y="34" width="170" height="120" fill="#a8d8ef" ${K}/>`+[50,66,82,98,114,130].map(y=>`<path d="M212 ${y}H378" stroke="#e8f2f6" stroke-width="4"/>`).join('')+`<rect x="200" y="216" width="220" height="84" fill="#6b4a2e" ${K}/><rect x="440" y="244" width="40" height="56" fill="#9aa3ad" ${K}/><path d="M700 300V160M686 170L714 150" stroke="${INK}" stroke-width="6"/>`;break;
+  case 'shop':case 'register':s=wall('#f1cf7a')+flr('#3a3550');{const cols=['#e0313d','#1f6bff','#2fa596','#7a5cff','#f08a24','#fff'];for(let r=0;r<3;r++){const y=40+r*72;s+=`<rect x="190" y="${y+56}" width="600" height="8" fill="#7b4a2e" ${K}/>`;for(let i=0;i<14;i++)s+=`<rect x="${200+i*42}" y="${y}" width="34" height="54" fill="${cols[(i+r*2)%6]}" stroke="${INK}" stroke-width="3"/>`}}
+   if(k==='register')s+=`<rect x="190" y="226" width="600" height="74" fill="#ff3b47" ${K}/><rect x="300" y="196" width="80" height="34" fill="#444" ${K}/><path d="M640 236V252" stroke="${INK}" stroke-width="4"/><rect x="628" y="252" width="24" height="10" rx="3" fill="#ffd23f" ${K}/>`;break;
+  case 'backroom':s=wall('#8d7c64')+flr('#4d4234')+`<rect x="190" y="70" width="600" height="8" fill="#5a4a36" ${K}/>`+[[200,150],[270,150],[340,190],[560,170],[640,190],[710,160]].map(([x,y])=>`<rect x="${x}" y="${y}" width="66" height="${300-y}" fill="#c99a5b" ${K}/><path d="M${x} ${y+16}H${x+66}" stroke="${INK}" stroke-width="2"/>`).join('')+`<rect x="230" y="14" width="42" height="56" fill="#ffd23f" ${K}/><circle cx="251" cy="38" r="9" fill="#e0313d"/><rect x="300" y="30" width="60" height="40" fill="#c99a5b" ${K}/>`;break;
+  case 'night':s=`<rect width="800" height="380" fill="url(#nite)"/>`+stars()+`<circle cx="110" cy="62" r="26" fill="#fff1c8"/>`+castillo(240,150,true)+`<rect y="220" width="800" height="80" fill="#2c4a3a"/><path d="M0 220H800" stroke="#1a1d2a" stroke-width="3"/>`+[90,690].map(x=>`<path d="M${x} 300V200" stroke="#1a1d2a" stroke-width="5"/><circle cx="${x}" cy="196" r="10" fill="#ffe08a" stroke="#1a1d2a" stroke-width="3"/>`).join('')+`<rect y="300" width="800" height="80" fill="#8a7a64"/><rect y="300" width="800" height="80" fill="url(#coq)"/><path d="M0 300H800" ${K}/>`;break;
+  case 'lantern':s=`<rect width="800" height="380" fill="#cbb48e"/><rect width="800" height="380" fill="url(#coq)"/><path d="M300 300V120Q300 30 430 30Q560 30 560 120V300Z" fill="url(#nite)" ${K}/>`+[[340,70],[470,60],[520,110],[380,120],[430,90]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#fff7c2"/>`).join('')+`<rect x="300" y="200" width="260" height="100" fill="#1b2f5e"/><path d="M300 214Q360 208 430 214T560 214" stroke="#4d6fb0" stroke-width="3" fill="none"/><path d="M640 0V70" stroke="${INK}" stroke-width="4"/><circle cx="640" cy="120" r="55" fill="#ffe08a" opacity=".22"/><path d="M618 80H662L670 96H610Z" fill="#2a2a2a" ${K}/><rect x="614" y="96" width="52" height="50" fill="#ffe08a" ${K}/><path d="M640 96V146M614 121H666" stroke="${INK}" stroke-width="3"/><path d="M608 146H672L664 158H616Z" fill="#2a2a2a" ${K}/><rect y="300" width="800" height="80" fill="#9a8466"/><rect y="300" width="800" height="80" fill="url(#coq)"/><path d="M0 300H800" ${K}/>`;break;
+  case 'cottage':s=wall('#f6d9c7')+[60,120,180,240].map(y=>`<path d="M0 ${y}H800" stroke="#c9a46a" stroke-width="3"/>`).join('')+flr('#8a5a3a')+`<rect x="560" y="44" width="160" height="116" fill="url(#nite)" ${K}/><path d="M640 44V160M560 102H720" ${K}/><circle cx="610" cy="70" r="2" fill="#fff"/><circle cx="690" cy="128" r="2" fill="#fff"/><ellipse cx="400" cy="338" rx="150" ry="22" fill="#d9534f" opacity=".7"/><path d="M300 290Q320 260 350 290Z" fill="#c99a5b" ${K}/><circle cx="318" cy="270" r="10" fill="#3f6fb8" ${K}/><rect x="230" y="60" width="70" height="56" fill="#fff" ${K}/><path d="M240 104L262 76L290 104Z" fill="#3f6fb8"/>`;break;
+  case 'harbor':s=`<rect width="800" height="380" fill="url(#nite)"/>`+stars()+`<circle cx="120" cy="60" r="24" fill="#fff4c4"/><rect y="170" width="800" height="130" fill="#163063"/>`+bridge(150)+``+[200,240,280].map(y=>`<path d="M0 ${y}Q50 ${y-6} 100 ${y}T200 ${y}T300 ${y}T400 ${y}T500 ${y}T600 ${y}T700 ${y}T800 ${y}" stroke="#3b5ea0" stroke-width="3" fill="none"/>`).join('')+`<path d="M560 176H700L684 196H576Z" fill="#e8e8e8" ${K}/><path d="M620 176V120M620 124L666 170H620" fill="#ddd" ${K}/><circle cx="696" cy="170" r="5" fill="#ffe680"/><rect y="300" width="800" height="80" fill="#7a5a3c"/>`+[0,1,2,3,4,5,6,7,8,9].map(i=>`<path d="M${i*80} 300V380" stroke="${INK}" stroke-width="2"/>`).join('')+`<path d="M0 300H800" ${K}/><rect x="760" y="240" width="14" height="60" fill="#5a3f28" ${K}/>`;break;
+  case 'bakery':s=wall('#f7d3d3')+flr('#c98d5a')+`<rect x="210" y="34" width="170" height="110" fill="#2b3a33" ${K}/><text x="295" y="78" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="28" fill="#fff">TODAY:</text><text x="295" y="112" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="22" fill="#ffd23f">NO CROISSANTS</text><rect x="200" y="226" width="590" height="74" fill="#fff" ${K}/><rect x="210" y="234" width="570" height="36" fill="#cfe8f2" stroke="${INK}" stroke-width="3"/>`+[250,300,350,420,480,700,740].map((x,i)=>`<circle cx="${x}" cy="256" r="11" fill="${['#c98d5a','#e0457b','#c98d5a','#7b4a2e','#f2c230','#c98d5a','#e0457b'][i]}" stroke="${INK}" stroke-width="2.5"/>`).join('');break;
+  case 'kitchen':s=wall('#e9eef0')+`<rect width="800" height="300" fill="url(#tile)"/>`+flr('#7d8590')+`<rect x="210" y="120" width="170" height="180" fill="#8a9099" ${K}/><rect x="230" y="170" width="130" height="80" fill="#2a2a2a" ${K}/><rect x="235" y="175" width="120" height="70" fill="#ff8a3c" opacity=".35"/><rect x="510" y="40" width="200" height="140" fill="url(#dawn)" ${K}/><path d="M610 40V180" ${K}/><rect x="500" y="200" width="220" height="10" fill="#9aa3ad" ${K}/><path d="M520 210V300M700 210V300" stroke="${INK}" stroke-width="5"/><circle cx="560" cy="186" r="2" fill="#c98d5a"/><circle cx="640" cy="188" r="2.5" fill="#c98d5a"/>`;break;
+  case 'alley':s=`<rect width="800" height="90" fill="url(#dawn)"/><path d="M0 0H800V18Q400 40 0 18Z" fill="#4f6b4a"/>`+moss(20,14,6)+`<rect y="90" width="800" height="210" fill="#a0523d"/><rect y="90" width="800" height="210" fill="url(#brick)"/><path d="M0 90H800" ${K}/>`+flr('#6d6a6a')+`<rect x="300" y="230" width="60" height="70" fill="#5c6c74" ${K}/><path d="M296 230H364" stroke="${INK}" stroke-width="6"/><rect x="680" y="150" width="110" height="150" fill="#d7c39a" ${K}/>`+[700,722,744,766].map(x=>`<path d="M${x} 150V300" stroke="${INK}" stroke-width="4"/>`).join('')+`<circle cx="690" cy="225" r="5" fill="#ffd23f" ${K}/>`;break;
+  case 'porch':s=wall('#b9d8c4')+[40,80,120,160,200,240,280].map(y=>`<path d="M0 ${y}H800" stroke="#7fb397" stroke-width="3"/>`).join('')+flr('#8a6a4a')+`<rect x="280" y="90" width="110" height="210" fill="#7a3b2e" ${K}/><circle cx="372" cy="200" r="6" fill="#ffd23f" ${K}/><rect x="270" y="304" width="130" height="18" fill="#c99a5b" ${K}/><text x="335" y="318" text-anchor="middle" font-family="Playfair Display" font-style="italic" font-weight="700" font-size="15" fill="${INK}">GO AWAY</text>`+[[290,310],[312,316],[352,309],[380,316]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#f2c230"/>`).join('')+`<rect x="690" y="210" width="80" height="90" fill="#1f6bff" ${K}/><rect x="560" y="60" width="120" height="100" fill="#a8d8ef" ${K}/><path d="M620 60V160" ${K}/>`;break;
+  }
+  return s;
+}
+function panel(pl){
+  const ppl=pl.people||[];const pos=ppl.length===1?[480]:[420,600];
+  let s=`<svg viewBox="0 0 800 380" role="img" aria-label="${esc(pl.name)}">${DEFS}${scene(pl.kind)}`;
+  s+=`<g transform="translate(36,86)">${fig(MG)}</g><g transform="translate(146,202)">${luke()}</g>`;
+  ppl.forEach((id,i)=>{const p=C().people[id];const w=p.short.length*9+24;
+    s+=`<g class="npc" data-act="talk:${id}" tabindex="0" role="button" aria-label="Talk to ${esc(p.name)}"><g transform="${p.look.small?`translate(${pos[i]+6},112) scale(.88)`:`translate(${pos[i]},86)`}">${fig(p.look)}</g><g class="tag"><rect x="${pos[i]+50-w/2}" y="332" width="${w}" height="30" rx="8" fill="#fff" ${K}/><text x="${pos[i]+50}" y="353" text-anchor="middle" font-family="Lora" font-weight="600" font-size="16" fill="${INK}">${esc(p.short)}</text></g></g>`;});
+  s+=`<rect width="800" height="380" fill="url(#vig)" pointer-events="none"/></svg>`;
+  return s;
+}
+function coverArt(){
+  let s=`<svg viewBox="0 0 800 380" aria-hidden="true">${DEFS}<defs><linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d6aa8"/><stop offset=".45" stop-color="#e48a86"/><stop offset=".8" stop-color="#f6c38e"/></linearGradient></defs><rect width="800" height="380" fill="url(#dusk)"/>`;
+  s+=`<circle cx="610" cy="200" r="62" fill="#ffe3a0" opacity=".9"/><circle cx="610" cy="200" r="110" fill="#ffe3a0" opacity=".18"/>`;
+  s+=castillo(470,196,true)+bridge(214).replace(/#1d2438/g,'#4a3a52');
+  s+=`<rect y="228" width="800" height="62" fill="#5a7c93"/><path d="M0 246Q100 240 200 246T400 246T600 246T800 246" stroke="#f6c38e" stroke-width="3" fill="none" opacity=".7"/><path d="M520 236H700" stroke="#ffe3a0" stroke-width="4" opacity=".5"/>`;
+  s+=`<rect y="288" width="800" height="92" fill="#c9b38b"/><rect y="288" width="800" height="92" fill="url(#coq)"/><path d="M0 288H800" ${K}/>`;
+  s+=`<path d="M0 0H360Q300 30 220 44Q120 60 0 54Z" fill="#3e5a3f"/><path d="M0 70Q60 40 140 46" stroke="#4a3a30" stroke-width="12" fill="none"/>`+moss(10,40,18)+moss(80,48,6).replace(/#8fa38a/g,'#a9b9a2');
+  s+=`<g transform="translate(400,64) scale(1.2)">${fig(MG)}</g><g transform="translate(530,236) scale(1.3)">${luke()}</g>`;
+  return s+`<rect width="800" height="380" fill="url(#vig)"/></svg>`;
+}
+
+/* ---------- screens ---------- */
+function starStr(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function renderTitle(){
+  cur=null;
+  app.innerHTML=`<div class="wrap"><section class="cover"><div class="coverbox">${coverArt()}<div class="covertitle"><h1 id="ttl">${nm()} &amp; Luke</h1><p>A St. Augustine Mystery</p></div></div>
+  <div class="namerow"><label for="nm">Detective name</label><input id="nm" maxlength="24" value="${nm()}" autocomplete="off"></div></section>
+  <h2 style="font-size:clamp(30px,4vw,42px);margin-top:10px;font-style:italic">Tonight’s episodes</h2>
+  <div class="grid">${CASES.map((c,i)=>{const st=S.cases[c.id];const status=st&&st.solved?`<span class="stars" aria-label="${st.stars} of 3 stars">${starStr(st.stars)}</span><span>Solved</span>`:st&&st.place?`<span>In progress · ${st.found.length} clues</span><span>Continue</span>`:`<span>New case</span><span>Open file</span>`;
+   return `<button class="card" data-act="case:${c.id}"><div class="strip" style="background:${c.color}"><svg viewBox="0 0 400 86" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%;display:block">${DEFS}<rect width="400" height="86" fill="url(#ht)"/></svg><span>Episode ${i+1}</span></div><h2>${c.title}</h2><p>${c.tag}</p><div class="st">${status}</div></button>`}).join('')}</div>
+  <div class="foot"><span>Progress saves in this browser. Every case can be solved with the clues you find.</span><button data-act="reset">Start every case over</button></div></div>`;
+  const inp=document.getElementById('nm');
+  inp.addEventListener('input',()=>{S.name=inp.value;save();document.getElementById('ttl').innerHTML=`${nm()} &amp; Luke`});
+}
+function startCase(id){cur=id;const st=cs();if(!st.place){st.place=C().start;st.narr='';save();renderCase();showIntro()}else renderCase();window.scrollTo(0,0)}
+function renderCase(){
+  const c=C(),st=cs(),pl=place(st.place);
+  if(!st.seen.includes(pl.id))st.seen.push(pl.id);
+  const ppl=pl.people||[];
+  let srch=(pl.search||[]).map((it,i)=>{const k=pl.id+':'+i,d=st.used.includes(k);return `<button class="${d?'done':''}" data-act="search:${i}">${it.label}${d?' (looked)':''}</button>`}).join('');
+  if(pl.puzzle&&pl.puzzle.req.every(has))srch+=`<button data-act="puzzle" style="border-color:var(--blue)">${pl.puzzle.label}${has(pl.puzzle.clue)?' (solved)':''}</button>`;
+  app.innerHTML=`<div class="wrap"><div class="bar"><button data-act="home">Casebook</button><h2>${c.title}</h2><button data-act="nb">Notebook<span class="badge">${st.found.length}</span></button><button class="acc" data-act="acc">Accuse!</button></div>
+  <div class="panelbox">${panel(pl)}<div class="cap">${pl.name}</div></div>
+  <div class="narr" id="narr">${st.narr||pl.desc}</div>
+  <div class="acts">
+   <section><h3>Talk</h3>${ppl.length?ppl.map(id=>{const p=c.people[id];return `<button data-act="talk:${id}">${p.name} <span style="color:var(--mut)">· ${p.role}</span></button>`}).join(''):'<p class="empty" style="margin:0">Nobody here. Just you and Luke.</p>'}</section>
+   <section><h3>Look around</h3>${srch||'<p class="empty" style="margin:0">Nothing else to look at.</p>'}</section>
+   <section><h3>Luke</h3><button class="luke" data-act="sniff">Luke, sniff!</button><button class="luke" data-act="hint">Ask Luke for a hint</button></section>
+   <section><h3>Go to</h3>${c.places.filter(p=>p.id!==pl.id).map(p=>{const lk=p.req&&!has(p.req);return `<button class="${lk?'lock':''}" data-act="go:${p.id}">${p.name}${lk?' (locked)':''}</button>`}).join('')}</section>
+  </div></div>`;
+}
+function setNarr(h){const st=cs();st.narr=h;save();renderCase();const n=document.getElementById('narr');if(n){const r=n.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)n.scrollIntoView({block:'center',behavior:'smooth'})}}
+function addClue(id){const st=cs();if(!id||st.found.includes(id))return;st.found.push(id);save();const cl=C().clues[id];toastEl.innerHTML=`<b>A new clue…</b>${cl[0]}`;toastEl.classList.add('show');clearTimeout(addClue.t);addClue.t=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+
+/* ---------- overlays ---------- */
+function openOv(h){ov.innerHTML=`<div class="sheet">${h}</div>`;ov.classList.add('show');const f=ov.querySelector('button,input,textarea');if(f)f.focus({preventScroll:true})}
+function closeOv(){ov.classList.remove('show');ov.innerHTML='';if(cur)renderCase()}
+function showIntro(){const c=C();openOv(`<h2>${c.title}</h2><div class="bubble" style="margin-top:20px">${T(c.intro)}</div><div class="lukeline">${lukeSvg()}<span>Tap a person to talk. Look around, let Luke sniff, and write theories in your notebook. When you know who did it, hit <b>Accuse!</b></span></div><button class="go" data-act="close">Roll the opening credits</button>`)}
+function topicKey(pid,i,t){return pid+':'+(t.id||i)}
+function topicsFor(pid){const st=cs(),p=C().people[pid];const usedIds=p.t.filter((t,i)=>st.used.includes(topicKey(pid,i,t)));const locked=new Set(usedIds.flatMap(t=>t.lock||[]));
+  return p.t.map((t,i)=>({t,i,k:topicKey(pid,i,t)})).filter(o=>!st.used.includes(o.k)&&(!o.t.req||has(o.t.req))&&!(o.t.id&&locked.has(o.t.id)))}
+function openTalk(pid){const st=cs();talkP=pid;talkMsg=T(C().people[pid].greet);talkLuke='';if(!st.met.includes(pid)){st.met.push(pid);save()}drawTalk()}
+function drawTalk(){const p=C().people[talkP];const av=topicsFor(talkP);
+  openOv(`<div class="who">${bust(p)}<div><b>${p.name}</b><span>${p.role}</span></div></div><div class="bubble say">${talkMsg}</div>${talkLuke?`<div class="lukeline">${lukeSvg()}<span>${talkLuke}</span></div>`:''}
+  <div class="topics">${av.map(o=>`<button class="${o.t.req?'new':''}" data-act="ask:${o.i}">${o.t.q}</button>`).join('')}${av.length?'':'<p class="empty" style="margin:4px 0">You’ve asked everything you can for now. New clues might open new questions.</p>'}<button class="bye" data-act="close">Say goodbye</button></div>`)}
+function ask(i){const st=cs(),p=C().people[talkP],t=p.t[i];st.used.push(topicKey(talkP,i,t));save();talkMsg=T(t.a);talkLuke=t.luke||'';addClue(t.clue);drawTalk()}
+function openNb(){const c=C(),st=cs();const tab=b=>`<button class="${nbTab===b[0]?'on':''}" data-act="tab:${b[0]}">${b[1]}</button>`;let body='';
+  if(nbTab==='clues')body=st.found.length?st.found.slice().reverse().map(id=>{const cl=c.clues[id];return `<div class="clue"><b>${cl[0]}</b><span class="${id==='blinks'?'mono':''}">${cl[1]}</span></div>`}).join(''):'<p class="empty">No clues yet. Look around, talk to people, and let Luke sniff.</p>';
+  if(nbTab==='notes')body=`<label for="nt" style="display:block;margin-bottom:6px">My theories, suspects, hunches:</label><textarea id="nt" placeholder="Who had a reason? Who’s lying? What doesn’t add up?">${esc(st.notes||'')}</textarea>`;
+  if(nbTab==='people')body=st.met.length?`<div class="ppl">${st.met.map(id=>{const p=c.people[id];return `<div>${bust(p)}<span><b>${p.name}</b><br><span style="color:var(--mut);font-size:15px">${p.role}</span></span></div>`}).join('')}</div>`:'<p class="empty">You haven’t talked to anyone yet.</p>';
+  if(nbTab==='brief')body=`<div class="bubble">${T(c.intro)}</div>`;
+  openOv(`<h2>${nm()}’s casebook</h2><div class="tabs">${[['clues','Clues ('+st.found.length+')'],['notes','My notes'],['people','People'],['brief','Case brief']].map(tab).join('')}</div>${body}<div class="row"><button data-act="close">Close notebook</button></div>`);
+  const nt=document.getElementById('nt');if(nt)nt.addEventListener('input',()=>{st.notes=nt.value;save()})}
+function openAcc(){const c=C(),st=cs();const ids=Object.keys(c.people).filter(id=>!c.people[id].after||has(c.people[id].after));
+  openOv(`<h2>Make your accusation</h2><p style="margin:.3em 0 0;color:var(--mut)">You need the right person, the right reason, and a clue that proves it. Wrong guesses cost a star.</p>
+  <fieldset><legend>${c.who||'Who did it?'}</legend><div class="opts">${ids.map(id=>{const p=c.people[id];return `<label class="opt"><input type="radio" name="who" value="${id}">${bust(p)}<span>${p.name}</span></label>`}).join('')}</div></fieldset>
+  <fieldset><legend>Why?</legend><div class="opts" style="grid-template-columns:1fr">${c.sol.m.map((m,i)=>`<label class="opt"><input type="radio" name="why" value="${i}"><span>${m}</span></label>`).join('')}</div></fieldset>
+  <fieldset><legend>Your proof</legend>${st.found.length?`<div class="opts" style="grid-template-columns:1fr">${st.found.map(id=>`<label class="opt"><input type="radio" name="ev" value="${id}"><span><b>${c.clues[id][0]}</b> — <span style="font-weight:400" class="${id==='blinks'?'mono':''}">${c.clues[id][1]}</span></span></label>`).join('')}</div>`:'<p class="empty">You don’t have any clues yet. Go investigate first!</p>'}</fieldset>
+  <button class="go" data-act="judge">I accuse!</button>${accFb?`<div class="fb" role="alert">${accFb}</div>`:''}<div class="row"><button data-act="close">Not yet — keep investigating</button></div>`);}
+function judge(){const c=C(),st=cs();const g=n=>{const e=ov.querySelector(`input[name=${n}]:checked`);return e?e.value:null};const who=g('who'),why=g('why'),ev=g('ev');
+  if(!who||why===null||!ev){accFb='Pick a suspect, a reason, AND a clue as proof.';return keepAcc(who,why,ev)}
+  if(who!==c.sol.who){st.wrong++;accFb=c.people[who].wrong?c.people[who].wrong+' <i>(−1 star)</i>':`${esc(c.people[who].name)} has a good answer for everything. Luke tilts his head. Wrong person — look again. <i>(−1 star)</i>`}
+  else if(+why!==c.sol.ans){st.wrong++;accFb=`You’ve got the right person... but that’s not WHY they did it. Talk to people again. <i>(−1 star)</i>`}
+  else if(!c.sol.ev.includes(ev)){st.wrong++;accFb=`“That doesn’t prove anything!” Right person, right reason — but you need a clue that ties them to it. <i>(−1 star)</i>`}
+  else{st.solved=true;st.stars=Math.max(1,3-st.wrong);accFb='';save();return showEnd()}
+  save();keepAcc(who,why,ev)}
+function keepAcc(who,why,ev){openAcc();[['who',who],['why',why],['ev',ev]].forEach(([n,v])=>{if(v!==null){const e=ov.querySelector(`input[name=${n}][value="${v}"]`);if(e)e.checked=true}});const fb=ov.querySelector('.fb');if(fb)fb.scrollIntoView({block:'nearest'})}
+function showEnd(){const c=C(),st=cs();const total=Object.keys(c.clues).length;
+  openOv(`<h2 class="big">Case closed.</h2><p class="stars" style="font-size:40px;margin:.1em 0" aria-label="${st.stars} of 3 stars">${starStr(st.stars)}</p><p style="margin:0;color:var(--mut)">${st.found.length} of ${total} clues found${st.wrong?` · ${st.wrong} wrong guess${st.wrong>1?'es':''}`:' · solved on the first try!'}</p><div class="bubble">${T(c.end)}</div><div class="lukeline">${lukeSvg()}<span>Great work, Detective ${nm()}. Roll credits. Luke would like a treat now.</span></div><div class="row"><button class="go" data-act="home">Back to the casebook</button></div>`)}
+function openPuzzle(msg){const pl=place(cs().place),pz=pl.puzzle;const solved=has(pz.clue);
+  openOv(`<h2>Decode the ghost lantern</h2><p style="margin:.3em 0">Eli’s notes from last night (a slash means a pause between words):</p><div class="blinks mono">${C().clues.blinks[1]}</div><p style="margin:.8em 0 0">The card from the watchtower:</p><div class="morse mono">${Object.entries(MORSE).map(([l,m])=>`<span><b>${l}</b> ${m}</span>`).join('')}</div>
+  ${solved?`<div class="clue"><b>Solved!</b><span>NIGHT WALT</span></div>`:`<label for="pzi" style="display:block;margin-bottom:6px">What does it say?</label><div class="pz"><input id="pzi" autocomplete="off" placeholder="Type the message"><button data-act="pzcheck">Check</button></div>`}${msg?`<div class="fb" role="alert">${msg}</div>`:''}<div class="row"><button data-act="close">Close</button></div>`);
+  const i=document.getElementById('pzi');if(i)i.addEventListener('keydown',e=>{if(e.key==='Enter')pzCheck()})}
+function pzCheck(){const pl=place(cs().place),pz=pl.puzzle;const v=(document.getElementById('pzi').value||'').toUpperCase().replace(/[^A-Z]/g,'');
+  if(v===pz.answer){addClue(pz.clue);closeOv();setNarr('You whisper it out loud: <b>NIGHT WALT</b>. It’s not a ghost. It’s a goodnight. And someone named Walt is on the other end. Luke’s tail thumps the seawall.')}
+  else openPuzzle(v.startsWith('NIGHT')?'So close! You’ve got the first word. Try the letters after the slash.':'Not quite. Match each group of dots and dashes to one letter on the card.')}
+
+/* ---------- hint ---------- */
+function sources(id){const c=C(),out=[];c.places.forEach(pl=>{(pl.search||[]).forEach((s,i)=>{if(s.clue===id)out.push({type:'search',pl})});if(pl.sniff&&pl.sniff.clue===id)out.push({type:'sniff',pl});if(pl.puzzle&&pl.puzzle.clue===id)out.push({type:'puzzle',pl})});
+  Object.entries(c.people).forEach(([pid,p])=>p.t.forEach((t,i)=>{if(t.clue===id)out.push({type:'talk',pid,t,i})}));return out}
+function hintFor(id,depth){if(depth>4)return null;const st=cs(),c=C();
+  for(const s of sources(id)){
+    if(s.type==='talk'){const k=topicKey(s.pid,s.i,s.t);if(st.used.includes(k))continue;if(!topicsFor(s.pid).some(o=>o.k===k)){if(s.t.req&&!has(s.t.req)){const h=hintFor(s.t.req,depth+1);if(h)return h}continue}
+      const pl=c.places.find(p=>(p.people||[]).includes(s.pid));if(pl.req&&!has(pl.req)){const h=hintFor(pl.req,depth+1);if(h)return h;continue}
+      return `Luke trots over and sits at ${c.people[s.pid].name}’s feet, staring up at them. There’s more to ask ${c.people[s.pid].short}${pl.id!==st.place?` — over at the ${pl.name}`:''}.`}
+    if(s.pl.req&&!has(s.pl.req)){const h=hintFor(s.pl.req,depth+1);if(h)return h;continue}
+    if(s.type==='sniff'&&s.pl.sniff.req&&!has(s.pl.sniff.req)){const h=hintFor(s.pl.sniff.req,depth+1);if(h)return h;continue}
+    if(s.type==='puzzle'){const miss=s.pl.puzzle.req.find(r=>!has(r));if(miss){const h=hintFor(miss,depth+1);if(h)return h;continue}return `Luke stares across the bay at the dark watchtower and whines. You have everything you need to decode those blinks — try it on the ${s.pl.name}.`}
+    const here=s.pl.id===st.place;const how=s.type==='sniff'?'Let Luke sniff around':'Look around carefully';
+    return here?`Luke circles you, nose to the floor. Something right here still needs attention. ${how}.`:`Luke tugs his leash toward the ${s.pl.name}. ${how} there.`}
+  return null}
+function hint(){const c=C(),st=cs();const have=c.sol.ev.filter(has);
+  if(have.length>=2)return setNarr(`<b>Luke sits down very seriously in front of you.</b> He thinks you have enough proof. Read your notebook, then hit Accuse!<span class="lk">(Need to double-check? Look at who keeps showing up in your clues.)</span>`);
+  const order=[...c.sol.ev,...Object.keys(c.clues)];
+  for(const id of order){if(has(id))continue;const h=hintFor(id,0);if(h)return setNarr(h)}
+  setNarr('Luke yawns. You’ve found just about everything. Time to read your notebook and make an accusation!')}
+
+/* ---------- events ---------- */
+function act(a){const [cmd,arg]=a.split(':');const st=cur?cs():null;
+  if(cmd==='case')return startCase(arg);
+  if(cmd==='home'){ov.classList.remove('show');ov.innerHTML='';renderTitle();return window.scrollTo(0,0)}
+  if(cmd==='reset')return openOv(`<h2>Start over?</h2><p>This erases progress, clues and notes in all five cases.</p><div class="row"><button class="go" style="width:auto" data-act="reset2">Yes, start over</button><button data-act="close">Keep my progress</button></div>`);
+  if(cmd==='reset2'){S.cases={};save();ov.classList.remove('show');return renderTitle()}
+  if(cmd==='close')return closeOv();
+  if(cmd==='talk')return openTalk(arg);
+  if(cmd==='ask')return ask(+arg);
+  if(cmd==='nb'){nbTab='clues';return openNb()}
+  if(cmd==='tab'){nbTab=arg;return openNb()}
+  if(cmd==='acc'){accFb='';return openAcc()}
+  if(cmd==='judge')return judge();
+  if(cmd==='puzzle')return openPuzzle('');
+  if(cmd==='pzcheck')return pzCheck();
+  if(cmd==='hint')return hint();
+  const pl=place(st.place);
+  if(cmd==='search'){const it=pl.search[+arg],k=pl.id+':'+arg;if(!st.used.includes(k))st.used.push(k);addClue(it.clue);return setNarr(it.text)}
+  if(cmd==='sniff'){const sn=pl.sniff;if(sn.req&&!has(sn.req))return setNarr(`<b>Sniff, sniff, sniff…</b> ${sn.alt}`);addClue(sn.clue);return setNarr(`<b>Sniff, sniff, sniff…</b> ${sn.text}`)}
+  if(cmd==='go'){const to=place(arg);if(to.req&&!has(to.req))return setNarr(to.lockMsg);st.place=arg;st.narr='';save();renderCase();return window.scrollTo({top:0,behavior:'smooth'})}
+}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t){e.preventDefault();act(t.dataset.act);return}if(e.target===ov)closeOv()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('show'))return closeOv();const t=e.target.closest&&e.target.closest('[data-act]');if(t&&t.tagName!=='BUTTON'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(t.dataset.act)}});
+renderTitle();
+}
+</script></body></html>
